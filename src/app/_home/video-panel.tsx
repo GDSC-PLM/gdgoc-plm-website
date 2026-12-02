@@ -9,7 +9,7 @@ export function VideoPanel({ video }: { video: { src: string | null; title: stri
   const [failed, setFailed] = useState(false);
 
   return (
-    <div className="relative isolate mx-auto mt-[clamp(2rem,4vw,4rem)] w-full max-w-[1058px] rounded-[20px] border-[1.5px] border-[#c5b9ee] bg-[#0b092e]/50 p-[clamp(.75rem,2.25vw,2.25rem)]">
+    <div className="relative isolate mx-auto mt-[clamp(2rem,4vw,4rem)] w-full max-w-[1058px] rounded-[20px] border-[1.5px] border-[#c5b9ee] bg-[#0b092e]/50 p-[clamp(.75rem,2.25vw,2.25rem)] lg:translate-x-[min(1.67vw,24px)]">
       <AvpConstellations />
       <div className="relative aspect-[1092/610] overflow-hidden rounded-xl bg-[#161331] sm:rounded-[20px]">
         {playing && video.src && !failed ? (

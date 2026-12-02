@@ -23,7 +23,7 @@ function GameIcon({
       className={
         small
           ? "relative size-11 shrink-0 overflow-hidden rounded-xl border-2 border-[#fbe29b]"
-          : "relative h-14 w-[68px] shrink-0 overflow-hidden rounded-xl"
+          : "relative h-14 w-[68px] shrink-0 overflow-hidden rounded-xl lg:h-[73px] lg:w-[90px]"
       }
     >
       {game.icon && <Image
@@ -43,13 +43,13 @@ function GameRowContent({ game }: { game: HomeGame }) {
     <>
       <GameIcon game={game} />
       <span className="flex min-w-0 flex-1 flex-col gap-1 text-left">
-        <span className="text-lg leading-snug font-semibold text-[#f5f3fa] sm:text-xl">
+        <span className="text-lg leading-snug font-bold text-[#f5f3fa] sm:text-xl lg:text-[clamp(1.25rem,1.95vw,1.75rem)]">
           {game.title}
         </span>
-        <span className="text-sm leading-snug text-[#c5b9ee] sm:text-base">
+        <span className="text-sm leading-snug text-[#c5b9ee] sm:text-base lg:text-[clamp(1rem,1.4vw,1.25rem)]">
           {game.description}
         </span>
-        <span className="flex items-center gap-1 text-xs leading-relaxed text-[#9c91b3]">
+        <span className="flex items-center gap-1 text-xs leading-relaxed text-[#b3a8cd] lg:text-base">
           <Image
             src="/home/games/bxs-user.svg"
             width={20}

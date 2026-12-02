@@ -991,7 +991,7 @@ export function PartnersArtwork() {
   return (
     <>
       <div
-        className="absolute bg-gradient-to-b from-[#090817] inset-[-9.68%_0.07%_53.52%_-0.07%] to-[#090817] to-[90%] via-[#0a091c] via-[45%]"
+        className="absolute bg-gradient-to-b from-[#141237] inset-[-9.68%_0.07%_53.52%_-0.07%] to-[#141237] to-[90%] via-[#0a091c] via-[45%]"
         data-node-id="3458:16423"
         data-name="bg_black-shadow"
       />

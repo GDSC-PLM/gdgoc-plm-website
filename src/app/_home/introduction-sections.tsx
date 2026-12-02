@@ -69,7 +69,7 @@ export function AvpSection({ video = avp }: { video?: typeof avp }) {
   return (
     <section className="relative isolate overflow-hidden bg-[#141237] px-5 pt-[clamp(3rem,7vw,7rem)] pb-[clamp(3rem,7vw,7rem)] text-center sm:px-8">
       <div aria-hidden="true" className="pointer-events-none absolute -inset-x-[14%] -inset-y-[36%] -z-10 bg-[url('/home/avp/bg-galaxy.svg')] bg-size-[100%_100%]" />
-      <div className="relative z-10 mx-auto max-w-[850px]">
+      <div className="relative z-10 mx-auto max-w-[850px] lg:translate-x-[min(1.67vw,24px)]">
         <h2 className={figmaHeadingClass}>Meet GDGoC PLM</h2>
         <p className="mt-3 font-(family-name:--font-home-body) text-[clamp(1rem,2.1vw,1.875rem)] leading-tight font-semibold text-[#c9b6f5]">
           Watch our official journey and how our campus builders foster tech innovation on campus
@@ -128,6 +128,7 @@ export function FeaturedEvents({ entries = events }: { entries?: readonly Conten
           workshops tailored for student builders.
         </p>
         <div className="mt-10 grid gap-4">
+          {entries.length === 0 && <p className="text-center text-[#b5accb]">No events published yet.</p>}
           {entries.map((entry) => (
             <ContentCard
               key={entry.slug}
