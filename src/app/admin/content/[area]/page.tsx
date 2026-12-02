@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AdminWorkspace } from "@/features/cms/admin-workspace";
 import { notFound } from "next/navigation";
 
 import { cmsAreaLabels, requireCmsAccess } from "@/features/cms/server/access";
@@ -32,14 +33,14 @@ function ItemList({ items, base }: { items: CmsEditorItem[]; base: string }) {
 export default async function AreaPage({ params }: PageProps<"/admin/content/[area]">) {
   const { area } = await params;
   if (!isEditorArea(area)) notFound();
-  await requireCmsAccess({ edit: area });
+  const { access } = await requireCmsAccess({ edit: area });
   const items = await listCmsEditorContent(area);
   const active = items.filter((item) => !item.archived_at);
   const archived = items.filter((item) => item.archived_at);
   const base = "/admin/content/" + area;
 
   return (
-    <div className="space-y-6">
+    <AdminWorkspace access={access} current={area}><div className="space-y-6">
       <Link href="/admin" className={editorLink}>CMS dashboard</Link>
       <header className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-6">
         <h1 className={editorHeading}>{cmsAreaLabels[area]}</h1>
@@ -54,6 +55,6 @@ export default async function AreaPage({ params }: PageProps<"/admin/content/[ar
           <ItemList items={archived} base={base} />
         </details>
       )}
-    </div>
+    </div></AdminWorkspace>
   );
 }

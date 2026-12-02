@@ -73,7 +73,14 @@ try {
   await accept(contributor, true);
   const mobile = await contextFor(contributor, true);
   await mobile.goto(origin + "/admin", { waitUntil: "networkidle" });
-  await mobile.getByRole("link", { name: "Events", exact: true }).waitFor();
+  await mobile.getByRole("main").getByRole("link", { name: "Events", exact: true }).waitFor();
+  const mobileMenu = mobile.locator("summary").filter({ hasText: "Workspace menu" });
+  await mobileMenu.click();
+  const mobileNav = mobile.getByRole("navigation", { name: "CMS workspace" });
+  assert.equal(await mobileNav.getByRole("link", { name: "Dashboard", exact: true }).getAttribute("aria-current"), "page");
+  await mobileNav.getByRole("link", { name: "Events", exact: true }).waitFor();
+  assert.equal(await mobileNav.getByRole("link").count(), 2);
+  await mobileMenu.click();
   assert.equal(await mobile.getByRole("link", { name: /Manage administrator access|Blogs/ }).count(), 0);
   assert.equal((await mobile.goto(origin + "/admin/content/blogs"))?.status(), 404);
   assert.equal((await mobile.goto(origin + "/admin/access"))?.status(), 404);
@@ -81,7 +88,7 @@ try {
   await mobile.getByRole("link", { name: "New draft" }).click();
   await mobile.getByRole("heading", { name: "New draft" }).waitFor();
   await mobile.keyboard.press("Tab");
-  assert.equal(await mobile.evaluate(() => document.activeElement?.textContent?.trim()), "Dashboard");
+  assert.equal(await mobile.evaluate(() => document.activeElement?.textContent?.trim()), "Workspace menu");
   assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   const title = mobile.getByLabel("Title", { exact: true });
   await title.fill(name);
@@ -159,6 +166,9 @@ try {
 
   const desktop = await contextFor(admin);
   await desktop.goto(origin + editorPath, { waitUntil: "networkidle" });
+  const desktopNav = desktop.getByRole("navigation", { name: "CMS workspace" });
+  assert.equal(await desktopNav.getByRole("link", { name: "Events", exact: true }).getAttribute("aria-current"), "location");
+  await desktopNav.getByRole("link", { name: "Administrator access" }).waitFor();
   if (process.env.CMS_TEST_CAPTURE === "1") await desktop.screenshot({ path: "/tmp/gdgoc-cms-editor-desktop.png" });
   await desktop.getByRole("button", { name: "Publish", exact: true }).click();
   assert.equal(await desktop.evaluate(() => document.activeElement?.textContent?.trim()), "Cancel");

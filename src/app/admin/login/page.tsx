@@ -14,6 +14,7 @@ export default async function AdminLogin({ searchParams }: PageProps<"/admin/log
   const { status } = await searchParams;
   const notice = typeof status === "string" && Object.hasOwn(notices, status) ? notices[status] : null;
   return (
+    <main className="mx-auto w-full max-w-5xl px-5 py-8 sm:px-8 sm:py-12">
     <section className="mx-auto grid max-w-4xl overflow-hidden rounded-[2rem] border border-border bg-card md:my-16 md:grid-cols-[1fr_0.75fr]">
       <div className="self-center space-y-6 px-6 py-10 sm:p-12">
         <h1 className={editorHeading + " text-balance"}>Administrator <span className="whitespace-nowrap">sign-in</span></h1>
@@ -31,5 +32,6 @@ export default async function AdminLogin({ searchParams }: PageProps<"/admin/log
         <Image src="/home/hero/img8PointCompassStarSvg.svg" width={96} height={96} alt="" className="relative size-16 md:size-24" />
       </div>
     </section>
+    </main>
   );
 }

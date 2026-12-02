@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdminWorkspace } from "@/features/cms/admin-workspace";
 import { notFound } from "next/navigation";
 
 import { PublicShell } from "@/components/shared/public-shell";
@@ -19,7 +20,7 @@ export const metadata: Metadata = { title: "CMS preview", robots: { index: false
 export default async function PreviewPage({ params, searchParams }: PageProps<"/admin/content/[area]/[id]/preview">) {
   const { area, id } = await params;
   if (!isEditorArea(area) || !isCmsId(id)) notFound();
-  await requireCmsAccess({ edit: area });
+  const { access } = await requireCmsAccess({ edit: area });
   const record = await getCmsContent(id);
   if (!record || record.area !== area) notFound();
 
@@ -31,7 +32,7 @@ export default async function PreviewPage({ params, searchParams }: PageProps<"/
   const settings = siteSettings(area === "settings" ? snapshot.fields : await publicSettings());
 
   return (
-    <div className="mx-auto max-w-6xl">
+    <AdminWorkspace access={access} current={area} detail><div className="mx-auto max-w-6xl">
       <aside aria-label="Preview status" className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-t-2xl border border-primary/40 bg-[#231b37] px-4 py-3 text-sm sm:px-6">
         <p><strong className="text-[#ddc8ff]">Private preview</strong> · Saved revision {snapshot.version} · {displayDate(snapshot.saved_at)}</p>
         <a className={editorButton} href={"/admin/content/" + area + "/" + id}>Back to editor</a>
@@ -42,6 +43,6 @@ export default async function PreviewPage({ params, searchParams }: PageProps<"/
       </> : <PublicShell settings={settings} preview>
         <PublicArticle collection={articleCollection(area, snapshot.fields.category)} snapshot={snapshot} preview />
       </PublicShell>}
-    </div>
+    </div></AdminWorkspace>
   );
 }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AdminWorkspace } from "@/features/cms/admin-workspace";
 import { notFound } from "next/navigation";
 import { isCmsId } from "@/features/cms/editor-fields";
 import { editorBadge, editorHeading, editorInput, editorLink, editorNotice, editorPanel, editorSubheading } from "@/features/cms/editor-style";
@@ -35,7 +36,7 @@ async function NewSchedule({ id }: { id: string }) {
 }
 
 export default async function SchedulePage({ searchParams }: PageProps<"/admin/schedule">) {
-  const { client, userId } = await requireCmsAccess("publish");
+  const { client, userId, access } = await requireCmsAccess("publish");
   const query = await searchParams;
   const closed = query.closed === "1";
   const before = Number(query.before);
@@ -48,7 +49,7 @@ export default async function SchedulePage({ searchParams }: PageProps<"/admin/s
   if (officers?.error) throw new Error("Could not load active administrators.");
   const admins = officers?.data.filter(row => row.full_admin && row.accepted_at && !row.revoked_at) ?? [];
   const result = typeof query.result === "string" && Object.hasOwn(results, query.result) && results[query.result];
-  return <div className="space-y-6">
+  return <AdminWorkspace access={access} current="schedule"><div className="space-y-6">
     <Link className={editorLink} href="/admin">Dashboard</Link>
     <h1 className={editorHeading}>Scheduled publications</h1>
     {result && <p role="status" className={editorNotice}>{result}</p>}
@@ -97,5 +98,5 @@ export default async function SchedulePage({ searchParams }: PageProps<"/admin/s
       </ul>
       {jobs.length === 50 && <Link className={editorLink} href={"/admin/schedule?closed=" + Number(closed) + "&before=" + jobs.at(-1)?.seq}>Older jobs</Link>}
     </section>
-  </div>;
+  </div></AdminWorkspace>;
 }

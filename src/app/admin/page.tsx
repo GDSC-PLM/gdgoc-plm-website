@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AdminWorkspace } from "@/features/cms/admin-workspace";
 import {
   ArrowRight, BookOpen, Bot, CalendarClock, CalendarDays, CircleHelp, Gamepad2,
   Newspaper, Orbit, Settings, ShieldCheck, Users,
@@ -21,7 +22,7 @@ export default async function AdminDashboard() {
   const { access } = await requireCmsAccess();
   const areas = editorAreas.filter((area) => access.full_admin || access.areas.includes(area));
   return (
-    <div className="space-y-9">
+    <AdminWorkspace access={access} current="dashboard"><div className="space-y-9">
       <header className="relative isolate flex flex-wrap items-end justify-between gap-5 overflow-hidden rounded-3xl border border-[#56456f] bg-[#1d1531] bg-[url('/home/board/bg-constellation.svg')] bg-[length:auto_155%] bg-right bg-no-repeat p-6 sm:p-9">
         <div className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-r from-[#181126] via-[#181126]/90 to-[#181126]/35" />
         <div className="space-y-2">
@@ -54,6 +55,6 @@ export default async function AdminDashboard() {
           </div>
         </section>
       )}
-    </div>
+    </div></AdminWorkspace>
   );
 }

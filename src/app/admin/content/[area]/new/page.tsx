@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 
 import { ContentEditor } from "@/features/cms/content-editor";
+import { AdminWorkspace } from "@/features/cms/admin-workspace";
 import { editorValues, isEditorArea } from "@/features/cms/editor-fields";
 import { cmsAreaLabels, requireCmsAccess } from "@/features/cms/server/access";
 import { getCmsContentSchema, listCmsEditorContent } from "@/features/cms/server/content";
@@ -19,6 +20,6 @@ export default async function NewDraftPage({ params }: PageProps<"/admin/content
   const [rules, media] = await Promise.all([getCmsContentSchema(area), area === "settings" ? [] : listEditorMedia(area)]);
   if (!rules) notFound();
 
-  return <ContentEditor key={area} area={area} owner={userId} areaLabel={cmsAreaLabels[area]}
-    fullAdmin={access.full_admin} initial={editorValues(rules, area === "settings" ? defaultSettingsDraft : undefined)} rules={rules} media={media} />;
+  return <AdminWorkspace access={access} current={area} detail><ContentEditor key={area} area={area} owner={userId} areaLabel={cmsAreaLabels[area]}
+    fullAdmin={access.full_admin} initial={editorValues(rules, area === "settings" ? defaultSettingsDraft : undefined)} rules={rules} media={media} /></AdminWorkspace>;
 }

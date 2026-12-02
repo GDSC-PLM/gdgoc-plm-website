@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AdminWorkspace } from "@/features/cms/admin-workspace";
 import { editorBadge, editorButton, editorHeading, editorInput, editorLink, editorNotice, editorPanel, editorPrimary, editorSubheading } from "@/features/cms/editor-style";
 
 import { cmsAreaLabels, requireCmsAccess } from "@/features/cms/server/access";
@@ -12,7 +13,7 @@ const notices: Record<string, string> = {
 };
 
 export default async function AdminAccess({ searchParams }: PageProps<"/admin/access">) {
-  const { client } = await requireCmsAccess("publish");
+  const { client, access } = await requireCmsAccess("publish");
   const { data, error } = await client.rpc("cms_list_access");
   const { status } = await searchParams;
   const notice = typeof status === "string" && Object.hasOwn(notices, status) ? notices[status] : null;
@@ -21,7 +22,7 @@ export default async function AdminAccess({ searchParams }: PageProps<"/admin/ac
   });
 
   return (
-    <div className="space-y-6">
+    <AdminWorkspace access={access} current="access"><div className="space-y-6">
       <Link className={editorLink} href="/admin">CMS dashboard</Link>
       <h1 className={editorHeading}>Administrator access</h1>
       {notice && <p role="status" className={editorNotice}>{notice}</p>}
@@ -95,6 +96,6 @@ export default async function AdminAccess({ searchParams }: PageProps<"/admin/ac
         </ul>
       </section>
       </div>
-    </div>
+    </div></AdminWorkspace>
   );
 }
