@@ -106,10 +106,10 @@ The homepage includes Organization/WebSite JSON-LD and a self-canonical URL. The
 1. Use the Next.js framework preset with the lockfile and the normal build command. Install development dependencies during the build; the shadcn CSS import is build-time tooling.
 2. Configure both Supabase variables as private production environment variables. Confirm migration parity and a clean security check before serving counter traffic.
 3. Connect `www.gdgocplm.org`, ensure HTTPS works, and redirect the bare domain to the canonical `www` hostname in the hosting dashboard. DNS/hosting changes are separate from this repository.
-4. Confirm `/robots.txt`, `/sitemap.xml`, `/manifest.webmanifest`, favicon, Apple icon, share image, canonical URLs, and all eight public page routes, nine sample detail routes, and unknown-slug 404 behavior on the deployed domain.
+4. Confirm public routes, sample and published detail URLs, withdrawn-slug 404s, the Zine placeholder, and search metadata on the deployment.
 5. Check 1440px, 1920px, 768px, 393px, and 320px layouts, short landscape, enlarged text, keyboard activation, and reduced motion. Public pages should make no counter requests.
 6. After deployment, verify ownership in Search Console and submit `https://www.gdgocplm.org/sitemap.xml`. Indexing and rankings are not immediate or guaranteed.
 
 Pushing `main` may trigger the connected Vercel deployment. This repository does not install analytics or automate deployment, DNS changes, or Search Console submissions.
 
-See [public frontend delivery](docs/public-frontend-delivery.md) for the current local checks and complete working-tree file inventory. The older [release verification](docs/release-verification.md) records the earlier metadata/counter release.
+See [public frontend delivery](docs/public-frontend-delivery.md) for the original sample-site checks and [CMS acceptance](docs/cms-acceptance.md) for the database-backed test command. The older [release verification](docs/release-verification.md) records the earlier metadata/counter release.

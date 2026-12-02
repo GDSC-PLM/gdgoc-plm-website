@@ -38,6 +38,17 @@ returns boolean language sql immutable set search_path = '' as $$
     ), false);
 $$;
 
+-- Keep private previews and public details on the same presentation fields.
+create or replace function public.cms_public_article(p_revision uuid)
+returns table(title text, slug text, fields jsonb) language sql stable security definer set search_path = '' as $$
+  select l.title, l.slug, coalesce((select jsonb_object_agg(key,value) from jsonb_each(l.fields)
+    where key = any(array['category','statusLabel','kind','role','issueLabel','startsAt','endsAt',
+      'mode','venue','releaseDate','cover','photo','logo','download','body','bio','answer',
+      'description','registrationUrl','outboundUrl','websiteUrl','instructions','tags','topics',
+      'metaTitle','metaDescription','socialImage','creator','icon','boardGroup'])), '{}')
+  from cms_private.live_content l where l.revision_id = p_revision and l.area <> 'settings';
+$$;
+
 -- Reuse list pagination and ordering. Only the live revision can supply card details.
 create function public.cms_public_cards(p_collection text, p_filter text default '', p_sort text default '', p_page integer default 1)
 returns table(id uuid, title text, slug text, collection text, category text, summary text, image jsonb,

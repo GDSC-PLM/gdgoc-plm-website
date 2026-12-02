@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Markdown, { defaultUrlTransform } from "react-markdown";
+import { homeButtonClass, homeHeadingClass } from "@/app/_home/home-config";
 
 import { displayDate, httpsLink, mediaUse, type EditorArea } from "./editor-fields";
 import type { CmsSnapshot } from "./server/schema";
@@ -33,13 +34,15 @@ export function CmsArticle({ area, snapshot, mediaRoot }: {
 }) {
   const { fields } = snapshot;
   const text = (key: string) => typeof fields[key] === "string" ? fields[key] : "";
-  const cover = mediaUse(fields.cover ?? fields.photo ?? fields.logo ?? null);
+  const cover = mediaUse(fields.cover ?? fields.photo ?? fields.logo ?? fields.icon ?? null);
   const pdf = mediaUse(fields.download ?? null);
   const body = text("body") || text("bio") || text("answer") || text("description");
   const href = httpsLink(text("registrationUrl") || text("outboundUrl") || text("websiteUrl"));
   const action = area === "events" ? "Register for the event" : area === "games" ? "Open the game" : "Visit the website";
   const facts = [
     text("category")?.replaceAll("-", " "), text("statusLabel"), text("kind"), text("role"), text("issueLabel"),
+    area === "board" && (text("boardGroup") === "deputies" ? "Deputies" : "Executives"),
+    text("creator") && "Made by " + text("creator"),
   ].filter(Boolean);
   const registration = text("startsAt");
   const labels = [fields.tags, fields.topics].flatMap(value => Array.isArray(value)
@@ -48,7 +51,7 @@ export function CmsArticle({ area, snapshot, mediaRoot }: {
   return (
     <article className="mx-auto w-full max-w-3xl space-y-7 px-5 py-10 text-[#eeeaf7] sm:px-8 sm:py-14">
       {facts.length > 0 && <p className="text-sm text-[#d0bcef]">{facts.join(" · ")}</p>}
-      <h1 className="text-4xl leading-tight font-semibold tracking-tight [overflow-wrap:anywhere] sm:text-5xl">
+      <h1 className={homeHeadingClass + " [overflow-wrap:anywhere]"}>
         {snapshot.title || "Untitled draft"}
       </h1>
       {(registration || text("venue") || text("mode") || text("releaseDate")) && (
@@ -72,8 +75,8 @@ export function CmsArticle({ area, snapshot, mediaRoot }: {
       )}
       {(href || pdf) && (
         <div className="flex flex-wrap gap-3">
-          {href && <a href={href} rel="noopener noreferrer" className="rounded-md border border-[#b6a1dc]/40 px-4 py-3 text-sm font-semibold underline hover:bg-[#b6a1dc]/10">{action}</a>}
-          {pdf && <a href={mediaRoot + "/" + pdf.versionId} className="rounded-md border border-[#b6a1dc]/40 px-4 py-3 text-sm font-semibold underline hover:bg-[#b6a1dc]/10">Download PDF</a>}
+          {href && <a href={href} rel="noopener noreferrer" className={homeButtonClass}>{action}</a>}
+          {pdf && <a href={mediaRoot + "/" + pdf.versionId} className={homeButtonClass}>Download PDF</a>}
         </div>
       )}
       {labels.length > 0 && <ul aria-label="Tags and topics" className="flex flex-wrap gap-2 text-sm text-[#d0c2e8]">

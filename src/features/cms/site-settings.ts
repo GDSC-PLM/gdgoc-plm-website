@@ -42,7 +42,7 @@ export function siteSettings(fields: CmsSnapshot["fields"]) {
   };
   const socialRows = rows("socials");
   return {
-    navigation: rows("navigation")?.filter(row => row[2] === "show").map(([label, href]) => ({ label, href })) ?? defaultNavigation,
+    navigation: rows("navigation")?.filter(row => row[2] === "show").map(([label, href]) => ({ label, href })) ?? navigation,
     footerLinks: rows("footerLinks")?.map(([label, href]) => ({ label, href })) ?? defaultFooter,
     socials: socialRows ? socialRows.flatMap(([key, href]): SocialLink[] => {
       const link = siteConfig.socialLinks.find(item => item.platform === key);

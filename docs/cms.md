@@ -1,4 +1,4 @@
-# Local CMS
+# CMS operations
 
 The CMS provides administrator access, immutable revisions, fixed content types and media, an editor with private previews, scheduled publishing with officer handover, and public delivery with editable site settings. The work starts from `12cbf39bf326c240635dd3c731f48bb0d6db5500` on `cms/local`. The approved items in `cms-functionality-catalog.md` define scope. Stage 7 records acceptance against every included requirement. [Acceptance record and checklist](cms-acceptance.md)
 
@@ -24,7 +24,7 @@ The placeholders let the local Auth service and provider-independent checks run 
 pnpm dev --hostname 127.0.0.1
 ```
 
-Open [the local admin page](http://127.0.0.1:3000/admin). Use that exact app origin throughout OAuth so PKCE cookies remain available. The CMS API defaults to `http://127.0.0.1:54321` in the example environment. The CMS and scheduler accept an explicit HTTP port on `127.0.0.1`, so acceptance can use a separate local stack. The migrations preserve counter tables and migration history.
+Open [the local admin page](http://127.0.0.1:3000/admin). Use that exact app origin throughout OAuth so PKCE cookies remain available. The CMS API defaults to `http://127.0.0.1:54321` in the example environment. Local acceptance uses a separate loopback instance. Hosted deployments use an explicit HTTPS origin and the setup in the [hosting guide](cms-hosting.md). The migrations preserve counter tables and migration history.
 
 ### Sign in with a dummy account for local testing
 
@@ -248,11 +248,11 @@ Both scheduling fixtures passed locally, including cache recovery against the pr
 | FAQ | `/faq` | `/faq/<slug>` |
 | External games | `/games` | `/games/<slug>` |
 
-The homepage `/` renders the existing landing experience. The site settings also supply navigation, footer and `/contact`. About retains its existing page. The default footer links to the smaller collections. Each detail uses the published title and slug, SEO fields or a content-derived description, and the published sharing image, cover, photo or logo when available. Otherwise it uses the site sharing image. The sitemap includes the homepage, populated collections, configured contact page and canonical published detail URLs. The sitemap projection is read in batches of 500 and capped at 49,500 detail entries. Empty collections, filter results, secondary list pages and preview URLs carry noindex. Preview and development deployment contexts disable indexing.
+The homepage combines the Figma sections with public CMS data. Publishing the Site Settings collection selections activates CMS delivery independently for Events, Projects, Blogs, Team, Partners, and Games. Zines starts in its illustrated coming-soon state and automatically shows published issues. The site settings also supply navigation, footer and `/contact`. About retains its existing page. The default footer links to the smaller collections. Each detail uses the published title and slug, SEO fields or a content-derived description, and the published sharing image, cover, photo or logo when available. Otherwise it uses the site sharing image. The sitemap includes the homepage, populated collections, configured contact page and canonical published detail URLs. The sitemap projection is read in batches of 500 and capped at 49,500 detail entries. Empty collections, filter results, secondary list pages and preview URLs carry noindex. Preview and development deployment contexts disable indexing.
 
 Lists display 12 records per page up to page 100. Events filter by upcoming or past in relation to their end time, or start time when there is no end time. The date selector changes chronological order within featured and manual ordering groups. Blogs filter by recap or initiative. Partners filter by partner or sponsor. Featured records lead the list, followed by ascending manual order and the collection’s default sort. Zines sort by newest release date, blog and project entries by newest saved published revision, and other lists by title unless a date sort applies. Stable IDs break ties.
 
-Published slugs remain reserved to their original record. Old slugs redirect to the current canonical URL while the record is live. A category change between Projects and Blogs can redirect across those collection paths. Both current and former paths return 404 after unpublishing or archiving. For any conflicting slugs predating this migration, the live owner takes precedence, followed by the most recent historical publication. An unavailable database shows a retry state on content pages. The landing page and site chrome use their checked-in defaults.
+Published slugs remain reserved to their original record. Old slugs redirect to the current canonical URL while the record is live. A category change between Projects and Blogs can redirect across those collection paths. Both current and former paths return 404 after unpublishing or archiving. For any conflicting slugs predating this migration, the live owner takes precedence, followed by the most recent historical publication. An unavailable database shows a retry state on content pages. During a configured backend outage the site chrome keeps its defaults and the affected homepage sections show a retry message.
 
 ### Cache and preview
 
