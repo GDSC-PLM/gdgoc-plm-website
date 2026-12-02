@@ -1,10 +1,13 @@
 "use client";
 import { useRef, useState, type ReactNode } from "react";
 export function BlogCarousel({ cards }: { cards: ReactNode[] }) {
-  const [index, setIndex] = useState(1);
+  const [position, setPosition] = useState(1);
   const start = useRef<number | null>(null);
+  if (cards.length === 0) return <p className="text-center text-[#b5accb]">No stories published yet.</p>;
+  if (cards.length === 1) return <div className="mx-auto max-w-xl">{cards[0]}</div>;
+  const index = position % cards.length;
   const move = (by: number) =>
-    setIndex((i) => (i + by + cards.length) % cards.length);
+    setPosition((i) => (i + by + cards.length) % cards.length);
   return (
     <div
       role="region"
@@ -29,7 +32,7 @@ export function BlogCarousel({ cards }: { cards: ReactNode[] }) {
       }}
     >
       <div className="grid items-center gap-6 md:grid-cols-[1fr_1.3fr_1fr]">
-        {[-1, 0, 1].map((offset) => (
+        {(cards.length === 2 ? [0, 1] : [-1, 0, 1]).map((offset) => (
           <div
             key={offset}
             className={

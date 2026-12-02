@@ -5,6 +5,7 @@ export type ContentEntry = {
   title: string;
   description: string;
   art: string;
+  artAlt?: string;
   body: readonly { heading: string; text: string }[];
   date?: string;
   time?: string;

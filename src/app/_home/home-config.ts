@@ -4,7 +4,7 @@ export type GameDetails = {
   coverHeight: number;
   description: string;
   instructions: readonly string[];
-  playUrl: string;
+  playUrl?: string;
 };
 
 export type HomeGame = {
@@ -86,7 +86,10 @@ export type BoardMember = {
   role: string;
   portrait: string;
   back: string;
+  href?: string;
 };
+
+export type HomePartner = { id: string; name: string; logo: string };
 
 const executiveBacks = ["", "1", "2", "2", "2", "3"] as const;
 
@@ -109,6 +112,9 @@ export const boardMembers: Record<BoardGroup, readonly BoardMember[]> = {
 
 export const homeHeadingClass =
   "font-(family-name:--font-landing) text-[clamp(1.875rem,3vw,2.75rem)] leading-[1.15] font-semibold tracking-[-0.025em] text-[#eeeaf7]";
+
+export const figmaHeadingClass =
+  "font-(family-name:--font-landing) text-[clamp(2.2rem,4.66vw,4.1875rem)] leading-[1.08] font-bold tracking-[-0.025em] text-[#f5f3fa] bg-linear-to-b from-white from-30% to-[#c5b9ee] to-80% bg-clip-text [-webkit-text-fill-color:transparent] drop-shadow-[0_0_7px_rgba(75,120,196,0.65)]";
 
 export const homeButtonClass =
   "inline-flex min-h-11 min-w-0 max-w-full shrink-0 items-center justify-center rounded-full bg-[#b6a1dc] px-6 py-3 font-(family-name:--font-landing) text-base text-center font-semibold text-[#121212] transition-colors hover:bg-[#cbb9e8] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#fbe29b]";

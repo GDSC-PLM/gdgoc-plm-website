@@ -1,0 +1,33 @@
+<svg width="214" height="139" viewBox="0 0 214 139" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g opacity="0.74">
+<g filter="url(#filter0_n_3848_915)">
+<path d="M302.121 138.131V7.38135C268.234 -9.77162 219.65 2.4264 226.59 49.694C192.704 26.4417 146.978 40.5459 151.877 78.6648C131.463 61.1304 96.7603 69.5167 96.7603 94.2938C76.3467 78.6648 45.3181 85.9081 45.3181 105.349C22.8632 100.012 0.637817 105.153 6.10352e-05 138.131H302.121Z" fill="url(#paint0_linear_3848_915)"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_n_3848_915" x="0" y="0" width="302.121" height="138.131" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="2 2" stitchTiles="stitch" numOctaves="3" result="noise" seed="1273" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(0, 0, 0, 0.12)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_3848_915">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<linearGradient id="paint0_linear_3848_915" x1="151.469" y1="34.0656" x2="195.291" y2="140.758" gradientUnits="userSpaceOnUse">
+<stop stop-color="#583978"/>
+<stop offset="0.125759" stop-color="#4C306B"/>
+<stop offset="0.256224" stop-color="#452A64"/>
+<stop offset="0.367079" stop-color="#3E255C"/>
+<stop offset="0.738811" stop-color="#151238"/>
+<stop offset="1" stop-color="#141237"/>
+</linearGradient>
+</defs>
+</svg>

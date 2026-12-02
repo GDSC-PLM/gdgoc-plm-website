@@ -4,9 +4,9 @@ Official website of **Google Developer Groups on Campus PLM**, the community at 
 
 Production: [www.gdgocplm.org](https://www.gdgocplm.org/). Built with Next.js App Router, React, TypeScript, Tailwind CSS, and Supabase.
 
-The public homepage includes Hero, AVP, Who Are We, Featured Events, Latest Blogs, Games, Executive Board, and Partners, wrapped in shared navigation and footer. Seven destination pages and nine sample detail routes use editable local placeholders. See the [customization guide](docs/customization.md) for content and interaction controls.
+The homepage includes the AVP, community introduction, featured events and stories, Games, Executive Board, Partnerships, and the Zine. The [customization guide](docs/customization.md) covers the sample content and editorial switches.
 
-The teaser UI is retired. Its counter API and stored data are preserved, but public pages make no counter requests. CMS, login, live registration/submissions, and leaderboards remain separate. This repository contains the public frontend with sample content; publishing real content and enabling backend features are separate steps.
+Invited officers use `/admin` for drafts, private previews, media, publishing, scheduling, and access management. See the [local CMS guide](docs/cms.md) and [hosted setup](docs/cms-hosting.md). The historical counter API remains available independently of the homepage.
 
 ## Public routes
 
@@ -20,8 +20,11 @@ The teaser UI is retired. Its counter API and stored data are preserved, but pub
 | `/team` | Executive/deputy selections and member grids |
 | `/partners` | Ten supplied partner logos and contact CTA |
 | `/contact` | Email and official community/social destinations |
+| `/games` | Games directory with published details after the Games switch |
+| `/zines` | Illustrated placeholder until the first publication, then issues and PDF downloads |
+| `/haribots`, `/faq` | Published mascots and questions |
 
-Games opens `/#games`. Unknown detail slugs return 404. Placeholder destinations stay out of the sitemap and use `noindex, follow`. Sample event dates remain unchanged and are not presented as upcoming.
+The existing `/#games` anchor remains available. Unknown detail slugs return 404. Placeholder destinations stay out of the sitemap and use `noindex, follow`.
 
 ## Local setup
 
@@ -33,7 +36,7 @@ Copy-Item .env.example .env.local
 pnpm dev
 ```
 
-Open [localhost:3000](http://localhost:3000). The public frontend works without backend credentials. Supabase values are needed only for the preserved counter API. Restart the server after changing environment variables.
+Open [localhost:3000](http://localhost:3000). Sample public pages work without backend credentials. Configure the independent CMS and counter variables in `.env.local` for the services you use. Restart the server after changing environment variables.
 
 | Variable | Purpose |
 | --- | --- |
@@ -96,7 +99,7 @@ The [customization guide](docs/customization.md) explains the data flow, respons
 
 `pnpm brand:generate` regenerates checked-in favicon/icon variants and the static 1200 × 630 share image using existing tooling. It downloads the source Google Sans Flex font only during regeneration; builds and requests do not regenerate these images. See [brand assets](public/brand/README.md).
 
-Search metadata identifies the official organization independently of the creative hero wording. The homepage includes Organization/WebSite JSON-LD and a self-canonical URL. The sitemap contains only `/`; placeholders use `noindex, follow`. Vercel preview/development builds disable indexing. Sample Figma events and the supplied “50+” statistic are retained as placeholders; no Event or Article structured data is generated.
+The homepage includes Organization/WebSite JSON-LD and a self-canonical URL. The sitemap includes the homepage and live CMS destinations. Vercel preview and development builds disable indexing.
 
 ## Production checklist
 

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import { navigation } from "@/content/public-content";
-export function Navbar() {
+export function Navbar({ items = navigation }: { items?: readonly { href: string; label: string }[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
@@ -54,7 +54,7 @@ export function Navbar() {
             " max-h-[calc(100dvh-5rem)] w-full flex-col gap-1 overflow-y-auto lg:flex lg:max-h-none lg:w-auto lg:flex-row lg:overflow-visible"
           }
         >
-          {navigation.map((item) => (
+          {items.map((item) => (
             <Link
               key={item.href}
               href={item.href}

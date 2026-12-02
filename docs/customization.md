@@ -1,6 +1,8 @@
 # Customizing the public website
 
-The public frontend uses local sample content. It does not require a database to render. CMS, authentication, live registration, submissions, and leaderboards remain separate work.
+Events, Blogs, Projects, Team, Partners, and Games start with local samples. To switch one collection, a full administrator publishes its records, checks that collection in Site Settings, and publishes the settings revision. Homepage cards, lists, detail pages, and sitemap entries then follow the same published source. Unpublishing the last record leaves that collection empty. Zines, Haribots, and FAQ read publications from their first issue or entry.
+
+The homepage Zine link opens `/zines`. Publishing an issue with a PDF makes the issue and download visible. Withdrawing the last issue restores the illustrated coming-soon screen. For sign-in, media storage and scheduled publication, see [hosted CMS setup](cms-hosting.md).
 
 ## Start with one content record
 
@@ -12,7 +14,7 @@ The public frontend uses local sample content. It does not require a database to
 | Static partner image imports | `src/content/partner-media.ts` |
 | Game descriptions, Play URLs, sample executives/deputies, shared heading/button classes | `src/app/_home/home-config.ts` |
 | Official organization metadata and verified social destinations | `src/lib/site-config.ts` |
-| Homepage order | `src/app/(public)/page.tsx` |
+| Homepage order and published data | `src/features/cms/public-home.tsx` |
 | Homepage hero, introduction, and preview sections | `src/app/_home/introduction-sections.tsx` |
 | Shared navigation, footer, cards, and detail layout | `src/components/shared/` |
 | Font definitions | `src/app/fonts.ts` |

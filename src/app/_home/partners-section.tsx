@@ -3,9 +3,9 @@
 import { animate, type AnimationSequence } from "motion/react";
 import { useEffect, useRef, type ReactNode } from "react";
 
-import { homeButtonClass, homeHeadingClass } from "@/app/_home/home-config";
+import { figmaHeadingClass, type HomePartner } from "@/app/_home/home-config";
 
-function PartnerOrbit({ artwork }: { artwork: ReactNode }) {
+function PartnerOrbit({ artwork, count }: { artwork: ReactNode; count?: number }) {
   const scope = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
 
@@ -106,7 +106,7 @@ function PartnerOrbit({ artwork }: { artwork: ReactNode }) {
   return (
     <div
       ref={scope}
-      className="relative h-[clamp(340px,60dvh,720px)] min-h-[340px] w-full flex-1 overflow-hidden [container-type:size]"
+      className="relative h-[clamp(300px,42.5vw,900px)] w-full shrink-0 overflow-hidden [container-type:size]"
       data-partner-orbit
     >
       <div
@@ -115,7 +115,7 @@ function PartnerOrbit({ artwork }: { artwork: ReactNode }) {
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_18%,black_80%,transparent)]"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
         aria-hidden="true"
       >
         <div className="absolute bottom-0 left-1/2 h-[612px] w-[1440px] origin-bottom -translate-x-1/2 scale-[max(calc(100cqw/1440px),calc(100cqh/612px))] select-none">
@@ -125,11 +125,11 @@ function PartnerOrbit({ artwork }: { artwork: ReactNode }) {
         </div>
       </div>
       <p className="absolute bottom-[10%] left-1/2 -translate-x-1/2 text-center">
-        <span className="block font-(family-name:--font-home-stat) text-4xl leading-none font-semibold text-[#eeeaf7] sm:text-5xl">
-          50+
+        <span className="block font-(family-name:--font-home-stat) text-[clamp(2.5rem,6.25vw,5.625rem)] leading-none font-bold text-[#f5f3fa] drop-shadow-[0_0_7px_#486fc8]">
+          {count ?? "50+"}
         </span>
-        <span className="mt-2 block text-xs font-semibold tracking-[0.06em] whitespace-nowrap text-[#c9b6f5] sm:text-sm">
-          CAMPUS PARTNERS
+        <span className="mt-2 block font-(family-name:--font-landing) text-[clamp(.875rem,2.2vw,2rem)] font-bold whitespace-nowrap text-[#c9b6f5]">
+          {count === undefined ? "CAMPUS PARTNERS" : "FEATURED PARTNERS"}
         </span>
       </p>
     </div>
@@ -139,49 +139,51 @@ function PartnerOrbit({ artwork }: { artwork: ReactNode }) {
 export function PartnersSection({
   artwork,
   orbitArtwork,
+  partners,
 }: {
   artwork: ReactNode;
   orbitArtwork: ReactNode;
+  partners?: readonly HomePartner[];
 }) {
   return (
     <section
       id="partners"
       aria-labelledby="partners-title"
-      className="relative isolate flex min-h-dvh w-full flex-col overflow-x-clip overflow-y-auto bg-[#090817] font-(family-name:--font-home-body) text-[#eeeaf7]"
+      className="relative isolate flex w-full flex-col overflow-hidden bg-[#141237] font-(family-name:--font-home-body) text-[#eeeaf7]"
       data-home-section="partners"
     >
       <div
-        className="pointer-events-none absolute inset-0 overflow-hidden opacity-35 select-none [mask-image:linear-gradient(to_bottom,transparent,black_18%,black_70%,transparent)]"
+        className="pointer-events-none absolute inset-0 overflow-hidden select-none [container-type:size]"
         aria-hidden="true"
       >
-        <div className="absolute top-1/2 left-1/2 h-[1962px] w-[1440px] -translate-1/2 scale-[max(calc(100vw/1440px),calc(100dvh/1962px))]">
+        <div className="absolute top-0 left-1/2 h-[1962px] w-[1440px] origin-top -translate-x-1/2 scale-[max(calc(100cqw/1440px),calc(100cqh/1962px))]">
           {artwork}
         </div>
       </div>
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl shrink-0 flex-col items-center px-5 pt-[clamp(1.5rem,5dvh,3rem)] text-center sm:px-8">
-        <p className="max-w-2xl text-xs leading-relaxed text-[#9c91b3] sm:text-sm">
+      <div className="relative z-10 mx-auto flex w-full shrink-0 flex-col items-center px-5 pt-[max(7rem,33.3vw)] text-center sm:px-8">
+        <p className="max-w-4xl text-[clamp(1rem,1.95vw,1.75rem)] leading-snug text-white/80">
           Meaningful initiatives take more than one team to launch.
         </p>
-        <p className="mt-2 max-w-2xl text-base leading-relaxed text-[#b5accb] sm:text-lg">
+        <p className="mt-4 max-w-[780px] text-[clamp(1.25rem,2.5vw,2.25rem)] leading-tight text-white/85">
           We owe it to our{" "}
           <strong className="font-semibold text-[#d7d0e4]">partners</strong> who
           help power our events, projects, and learning spaces
         </p>
-        <h2 id="partners-title" className={`${homeHeadingClass} mt-6`}>
+        <h2 id="partners-title" className={`${figmaHeadingClass} mt-[max(5rem,29vw)]`}>
           Expanding our orbit
         </h2>
-        <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#b5accb] sm:text-base">
+        <p className="mt-3 max-w-6xl text-[clamp(1rem,2.08vw,1.875rem)] font-medium text-[#c9b6f5]">
           The companies, student communities, and organizations building with us
         </p>
         <button
           type="button"
           disabled
-          className={`${homeButtonClass} mt-5 w-full max-w-[240px] cursor-default hover:bg-[#b6a1dc]`}
+          className="mt-8 mb-10 min-h-12 w-full max-w-[584px] rounded-full bg-linear-to-r from-[#aba9f2] to-[#b29aee] px-5 py-3 font-(family-name:--font-landing) text-[clamp(1rem,1.67vw,1.5rem)] font-semibold text-[#121212] shadow-[0_0_20px_#b6a1dc80] lg:min-h-[79px]"
         >
-          View Leaderboard
+          View Leaderboard <span aria-hidden="true" className="ml-2">›</span>
         </button>
       </div>
-      <PartnerOrbit artwork={orbitArtwork} />
+      <PartnerOrbit artwork={orbitArtwork} count={partners?.length} />
     </section>
   );
 }

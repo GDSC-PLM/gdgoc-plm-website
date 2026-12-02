@@ -1,13 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
-import { homeButtonClass, homeHeadingClass } from "./home-config";
-import { mission, vision, events, posts } from "@/content/public-content";
+import { figmaHeadingClass, homeButtonClass, homeHeadingClass } from "./home-config";
+import { avp, mission, vision, events, posts, type ContentEntry } from "@/content/public-content";
 import { ContentCard } from "@/components/shared/content-card";
 import { BlogCarousel } from "./blog-carousel";
 import { VideoPanel } from "./video-panel";
 export const sectionClass =
   "relative isolate flex min-h-[min(720px,100dvh)] flex-col justify-center px-5 py-20 sm:px-8 lg:py-24";
-export function HomeHero() {
+type HeroSettings = { title: readonly [string, string]; description: string; status: string };
+
+export function HomeHero({ settings }: { settings?: HeroSettings }) {
   return (
     <section className="relative isolate flex min-h-[calc(100dvh-72px)] items-center justify-center overflow-hidden px-5 py-24 text-center">
       <div
@@ -32,14 +34,13 @@ export function HomeHero() {
           className="mx-auto mb-8 size-16"
         />
         <h1 className="font-(family-name:--font-landing) text-5xl font-bold tracking-tight sm:text-[64px]">
-          GDGoC PLM
+          {settings ? settings.title.filter(Boolean).join(" ") : "GDGoC PLM"}
         </h1>
         <p className="mt-5 text-sm tracking-[0.15em] sm:text-lg">
-          GOOGLE DEVELOPER GROUPS ON CAMPUS
+          {settings?.status || "GOOGLE DEVELOPER GROUPS ON CAMPUS"}
         </p>
         <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[#b5accb]">
-          A community of student developers, designers, and builders at PLM,
-          where curiosity meets code.
+          {settings?.description || "A community of student developers, designers, and builders at PLM, where curiosity meets code."}
         </p>
         <Link href="/events" className={homeButtonClass + " mt-8"}>
           Explore Events{" "}
@@ -64,17 +65,17 @@ export function HomeHero() {
     </section>
   );
 }
-export function AvpSection() {
+export function AvpSection({ video = avp }: { video?: typeof avp }) {
   return (
-    <section className={sectionClass}>
-      <div className="mx-auto mb-10 max-w-2xl text-center">
-        <h2 className={homeHeadingClass}>Meet GDGoC PLM</h2>
-        <p className="mt-4 leading-relaxed text-[#b5accb]">
-          Watch our official journey, our vibrant community members, and how we
-          foster tech innovation on campus.
+    <section className="relative isolate overflow-hidden bg-[#141237] px-5 pt-[clamp(3rem,7vw,7rem)] pb-[clamp(3rem,7vw,7rem)] text-center sm:px-8">
+      <div aria-hidden="true" className="pointer-events-none absolute -inset-x-[14%] -inset-y-[36%] -z-10 bg-[url('/home/avp/bg-galaxy.svg')] bg-size-[100%_100%]" />
+      <div className="relative z-10 mx-auto max-w-[850px]">
+        <h2 className={figmaHeadingClass}>Meet GDGoC PLM</h2>
+        <p className="mt-3 font-(family-name:--font-home-body) text-[clamp(1rem,2.1vw,1.875rem)] leading-tight font-semibold text-[#c9b6f5]">
+          Watch our official journey and how our campus builders foster tech innovation on campus
         </p>
       </div>
-      <VideoPanel />
+      <VideoPanel video={video} />
     </section>
   );
 }
@@ -117,7 +118,7 @@ export function AboutSection({ showLink = true }: { showLink?: boolean }) {
     </section>
   );
 }
-export function FeaturedEvents() {
+export function FeaturedEvents({ entries = events }: { entries?: readonly ContentEntry[] }) {
   return (
     <section className={sectionClass}>
       <div className="mx-auto w-full max-w-5xl">
@@ -127,7 +128,7 @@ export function FeaturedEvents() {
           workshops tailored for student builders.
         </p>
         <div className="mt-10 grid gap-4">
-          {events.map((entry) => (
+          {entries.map((entry) => (
             <ContentCard
               key={entry.slug}
               entry={entry}
@@ -145,7 +146,7 @@ export function FeaturedEvents() {
     </section>
   );
 }
-export function LatestBlogs() {
+export function LatestBlogs({ entries = posts }: { entries?: readonly ContentEntry[] }) {
   return (
     <section className={sectionClass}>
       <div className="mx-auto w-full max-w-6xl">
@@ -157,7 +158,7 @@ export function LatestBlogs() {
           highlights written by PLM students.
         </p>
         <BlogCarousel
-          cards={posts.map((entry) => (
+          cards={entries.map((entry) => (
             <ContentCard key={entry.slug} entry={entry} kind="blogs" />
           ))}
         />

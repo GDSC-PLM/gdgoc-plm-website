@@ -16,7 +16,7 @@ import {
 import {
   boardMembers,
   homeButtonClass,
-  homeHeadingClass,
+  figmaHeadingClass,
   type BoardGroup,
   type BoardMember,
 } from "@/app/_home/home-config";
@@ -140,6 +140,7 @@ function MemberFace({
   group: BoardGroup;
 }) {
   const deputy = group === "deputies";
+  const localPortrait = contentMedia[member.portrait as keyof typeof contentMedia];
 
   return (
     <div
@@ -149,18 +150,16 @@ function MemberFace({
         className={`absolute top-[16px] left-[11px] h-[230px] w-[168px] rounded-[20px] border border-[#f5f3fa]/50 ${deputy ? "bg-[linear-gradient(155.527deg,#2f1948_10.164%,#431d4c_64.279%,#72315b_95.258%)]" : "bg-[linear-gradient(155.527deg,#142559_10.164%,#232b69_64.279%,#694086_95.258%)]"}`}
       />
       <div className="absolute top-[15px] left-3 h-[230px] w-[168px] overflow-hidden rounded-[20px]">
-        <Image
-          src={
-            contentMedia[member.portrait as keyof typeof contentMedia] ??
-            member.portrait
-          }
-          placeholder="blur"
+        {member.portrait && <Image
+          src={localPortrait ?? member.portrait}
+          placeholder={localPortrait ? "blur" : "empty"}
+          unoptimized={!localPortrait}
           width={720}
           height={1080}
           alt=""
           sizes="180px"
-          className="absolute top-0 -left-[0.29%] h-[105.15%] w-[100.2%] max-w-none"
-        />
+          className="absolute top-0 -left-[0.29%] h-[105.15%] w-[100.2%] max-w-none object-cover"
+        />}
       </div>
       <div
         className={`absolute top-[109px] left-px h-[151px] w-[188px] rounded-b-2xl ${deputy ? "bg-[linear-gradient(0.762deg,#2f1948_13.665%,rgba(47,25,72,0.8)_62.106%,rgba(47,25,72,0.4)_80.447%,transparent_89.787%)]" : "bg-[linear-gradient(0.762deg,#142559_13.665%,rgba(20,37,89,0.8)_62.106%,rgba(20,37,89,0.137)_80.447%,transparent_89.787%)]"}`}
@@ -194,7 +193,7 @@ function MemberCard({
 }) {
   return (
     <li
-      className={directory ? "relative aspect-[190/260] w-full max-w-[10rem] [container-type:inline-size] [perspective:1000px]" : "relative h-[13.6875rem] w-[10rem] shrink-0 [container-type:inline-size] [perspective:1000px] lg:aspect-[190/260] lg:h-auto lg:w-full lg:max-w-[170px] lg:justify-self-center"}
+      className={directory ? "relative aspect-[190/260] w-full max-w-[10rem] [container-type:inline-size] [perspective:1000px]" : "relative h-[13.6875rem] w-[10rem] shrink-0 [container-type:inline-size] [perspective:1000px] lg:aspect-[190/260] lg:h-auto lg:w-full lg:max-w-[190px] lg:justify-self-center"}
       aria-label={`${member.name}, ${member.role}`}
     >
       <div className="absolute top-0 left-0 h-[260px] w-[190px] origin-top-left scale-[calc(100cqw/190px)]">
@@ -223,7 +222,7 @@ function MemberCard({
             ) : (
               <div className="absolute inset-[-5.5%_-7.53%]">
                 <Image
-                  src={member.back}
+                  src={member.back || "/home/board/card-executive-unflipped.svg"}
                   width={218.6}
                   height={288.6}
                   alt=""
@@ -241,6 +240,9 @@ function MemberCard({
           </div>
         </motion.div>
       </div>
+      {directory && member.href && (
+        <Link href={member.href} aria-label={`Read about ${member.name}, ${member.role}`} className="absolute inset-0 rounded-[20px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#feedb7]" />
+      )}
     </li>
   );
 }
@@ -249,10 +251,12 @@ export function ExecutiveBoardSection({
   artwork,
   frame,
   directory = false,
+  members = boardMembers,
 }: {
   artwork: ReactNode;
   frame: ReactNode;
   directory?: boolean;
+  members?: Record<BoardGroup, readonly BoardMember[]>;
 }) {
   const [selectedGroup, setSelectedGroup] = useState<BoardGroup>("executives");
   const [displayedGroup, setDisplayedGroup] =
@@ -319,40 +323,32 @@ export function ExecutiveBoardSection({
     <section
       id="executive-board"
       aria-labelledby="board-title"
-      className="relative isolate min-h-[600px] w-full overflow-hidden bg-[#090817] font-(family-name:--font-home-body) text-[#eeeaf7]"
+      className="relative isolate w-full overflow-hidden bg-[#141237] font-(family-name:--font-home-body) text-[#eeeaf7]"
       data-home-section="board"
     >
       <div
-        className="pointer-events-none absolute inset-0 overflow-hidden opacity-45 select-none [mask-image:linear-gradient(to_bottom,transparent,black_18%,black_70%,transparent)]"
+        className="pointer-events-none absolute inset-0 overflow-hidden select-none [container-type:size]"
         aria-hidden="true"
       >
-        <div className="absolute top-1/2 left-1/2 h-[1058px] w-[1440px] -translate-1/2 scale-[max(calc(100vw/1440px),calc(100dvh/1058px))]">
+        <div className="absolute inset-0">
           {artwork}
         </div>
       </div>
-      <div className={`relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col [justify-content:safe_center] gap-6 py-[clamp(1rem,4dvh,3rem)] lg:gap-8 ${directory ? "" : "px-5 sm:px-8"}`}>
+      <div className={`relative z-10 mx-auto flex w-full max-w-[1440px] flex-col gap-6 pb-10 lg:gap-[min(5vw,72px)] ${directory ? "pt-8" : "px-5 pt-[max(6.5rem,18.8vw)] sm:px-[2.85%] lg:min-h-[min(64.24vw,925px)] lg:pb-[3.1vw]"}`}>
         <div className="flex shrink-0 flex-col items-center text-center">
-          <h2 id="board-title" className={homeHeadingClass}>
+          <h2 id="board-title" className={figmaHeadingClass}>
             Executive Board
           </h2>
-          <p className="mt-3 max-w-md text-sm leading-relaxed text-[#b5accb] sm:text-base">
+          <p className="mt-3 max-w-[474px] text-base leading-tight text-[#c4b5fd] sm:text-[clamp(1rem,1.67vw,1.5rem)]">
             Meet the dedicated team behind every initiative, workshop, and event
           </p>
-          {!directory && (
-            <Link
-              href="/team"
-              className={`${homeButtonClass} mt-5 w-full max-w-[14rem]`}
-            >
-              View Full Board
-            </Link>
-          )}
         </div>
-        <div className="flex w-full shrink-0 flex-col gap-4">
+        <div className="relative flex w-full shrink-0 flex-col gap-4">
           <div
             role="tablist"
             aria-label="Executive Board"
             onKeyDown={navigateTabs}
-            className="relative mx-auto flex min-h-12 w-full max-w-[340px] flex-wrap shrink-0 rounded-full border border-[#b6a1dc]/30 bg-[#14112b]/80 p-1 lg:mr-6 lg:ml-auto"
+            className={`relative z-10 mx-auto flex min-h-12 w-full max-w-[410px] shrink-0 flex-wrap rounded-full border-2 border-[#e7c996] bg-[#211933] p-1 shadow-[0_0_10px_#b6a1dc] lg:mr-[3%] lg:ml-auto ${directory ? "" : "lg:absolute lg:top-0 lg:right-0 lg:-translate-y-1/3"}`}
           >
             {(["executives", "deputies"] as const).map((group) => {
               const active = selectedGroup === group;
@@ -392,7 +388,7 @@ export function ExecutiveBoardSection({
             id="board-members"
             role="tabpanel"
             aria-labelledby={`board-tab-${selectedGroup}`}
-            className={directory ? "relative" : "relative rounded-xl border border-[#b6a1dc]/15 bg-[#14112b]/35 px-4 py-3 lg:border-0 lg:bg-transparent lg:px-8 lg:py-6"}
+            className={directory ? "relative" : "relative rounded-xl border border-[#b6a1dc]/25 px-4 py-4 lg:border-0 lg:px-[2.65%] lg:pt-[min(5.8vw,84px)] lg:pb-[min(4.2vw,60px)]"}
           >
             {frame}
             <ul
@@ -409,9 +405,10 @@ export function ExecutiveBoardSection({
               data-board-revealed={revealed}
               data-board-group={displayedGroup}
             >
-              {boardMembers[displayedGroup].map((member, index) => (
+              {members[displayedGroup].length === 0 && <li className="col-span-full text-center text-[#c5b9ee]">No members published in this group yet.</li>}
+              {members[displayedGroup].map((member, index) => (
                 <MemberCard
-                  key={index}
+                  key={member.id}
                   member={member}
                   group={displayedGroup}
                   revealed={revealed}
@@ -423,6 +420,7 @@ export function ExecutiveBoardSection({
             </ul>
           </div>
         </div>
+        {!directory && <Link href="/team" className={`${homeButtonClass} mx-auto lg:sr-only lg:focus:not-sr-only`}>View Full Board</Link>}
       </div>
     </section>
   );

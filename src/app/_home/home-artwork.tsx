@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { partnerMedia } from "@/content/partner-media";
+import type { HomePartner } from "./home-config";
 export function GamesArtwork() {
   return (
     <>
@@ -681,986 +682,307 @@ export function GamesArtwork() {
 export function BoardArtwork() {
   return (
     <>
-      <div
-        className="absolute bg-gradient-to-b from-[#090817] h-[1102px] left-0 to-[#090817] to-[90%] top-[835px] via-[#0a091c] via-[45%] w-[1440px]"
-        data-node-id="3403:3228"
-      />
-      <div
-        className="-translate-x-1/2 -translate-y-1/2 absolute left-[calc(95.83%-115.5px)] size-[413px] top-[calc(50%-183.5px)]"
-        data-node-id="3403:3229"
-        data-name="bg_galaxy"
-      >
+      <div className="absolute inset-[12.54%_-1.46%_42.81%_72.78%]" data-node-id="3870:16053" data-name="bg_galaxy">
         <div className="absolute inset-[-9.69%]">
-          <Image
-            alt=""
-            className="block max-w-none size-full"
-            src="/home/board/bg-galaxy.svg"
-            width={493}
-            height={493}
-            unoptimized
-          />
+          <Image alt="" className="block max-w-none size-full" src="/home/board/final-bggalaxy.svg" width={493} height={493} unoptimized />
         </div>
       </div>
-      <div
-        className="-translate-x-1/2 -translate-y-1/2 absolute h-[534px] left-[calc(100%-25px)] top-[calc(50%-377px)] w-[428px]"
-        data-node-id="3403:3230"
-        data-name="bg_galaxy"
-      >
+      <div className="absolute inset-[-14.92%_-12.43%_57.19%_82.71%]" data-node-id="3870:16054" data-name="bg_galaxy">
         <div className="absolute inset-[-7.49%_-9.35%]">
-          <Image
-            alt=""
-            className="block max-w-none size-full"
-            src="/home/board/bg-galaxy1.svg"
-            width={508}
-            height={614}
-            unoptimized
-          />
+          <Image alt="" className="block max-w-none size-full" src="/home/board/final-bggalaxy1.svg" width={508} height={614} unoptimized />
         </div>
       </div>
-      <div
-        className="absolute inset-[13.52%_74.44%_86.11%_25.35%]"
-        data-node-id="3403:3231"
-        data-name="Vector"
-      >
-        <Image
-          alt=""
-          className="absolute block inset-0 max-w-none size-full"
-          src="/home/board/vector.svg"
-          width={3}
-          height={4}
-          unoptimized
-        />
+      <div className="absolute inset-[12.97%_75.14%_86.59%_24.65%]" data-node-id="3870:16055" data-name="Vector">
+        <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/board/vector.svg" width={3} height={4} unoptimized />
       </div>
-      <div
-        className="absolute inset-[12.67%_72.99%_87.05%_26.81%]"
-        data-node-id="3403:3232"
-        data-name="Vector"
-      >
-        <Image
-          alt=""
-          className="absolute block inset-0 max-w-none size-full"
-          src="/home/board/vector1.svg"
-          width={3}
-          height={3}
-          unoptimized
-        />
+      <div className="absolute inset-[12%_73.68%_87.68%_26.11%]" data-node-id="3870:16056" data-name="Vector">
+        <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/board/vector1.svg" width={3} height={3} unoptimized />
       </div>
-      <div
-        className="absolute inset-[5.95%_73.06%_93.57%_26.67%]"
-        data-node-id="3403:3233"
-        data-name="Vector"
-      >
-        <Image
-          alt=""
-          className="absolute block inset-0 max-w-none size-full"
-          src="/home/board/vector2.svg"
-          width={4}
-          height={5}
-          unoptimized
-        />
+      <div className="absolute inset-[4.32%_73.75%_95.14%_25.97%]" data-node-id="3870:16057" data-name="Vector">
+        <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/board/vector2.svg" width={4} height={5} unoptimized />
       </div>
-      <div
-        className="absolute inset-[4.91%_71.81%_94.61%_27.85%]"
-        data-node-id="3403:3234"
-        data-name="Vector"
-      >
-        <Image
-          alt=""
-          className="absolute block inset-0 max-w-none size-full"
-          src="/home/board/vector3.svg"
-          width={5}
-          height={5}
-          unoptimized
-        />
+      <div className="absolute inset-[3.14%_72.5%_96.32%_27.15%]" data-node-id="3870:16058" data-name="Vector">
+        <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/board/vector3.svg" width={5} height={5} unoptimized />
       </div>
-      <div
-        className="absolute inset-[6.5%_1.39%_92.95%_98.47%]"
-        data-node-id="3403:3235"
-        data-name="Vector"
-      >
-        <Image
-          alt=""
-          className="absolute block inset-0 max-w-none size-full"
-          src="/home/partners/vector36.svg"
-          width={2}
-          height={5.73047}
-          unoptimized
-        />
+      <div className="absolute inset-[4.95%_2.08%_94.43%_97.78%]" data-node-id="3870:16059" data-name="Vector">
+        <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/partners/vector36.svg" width={2} height={5.73047} unoptimized />
       </div>
-      <div
-        className="absolute inset-[5.95%_5.07%_93.5%_94.72%]"
-        data-node-id="3403:3236"
-        data-name="Vector"
-      >
-        <Image
-          alt=""
-          className="absolute block inset-0 max-w-none size-full"
-          src="/home/board/vector17.svg"
-          width={3}
-          height={5.73047}
-          unoptimized
-        />
+      <div className="absolute inset-[4.32%_5.76%_95.06%_94.03%]" data-node-id="3870:16060" data-name="Vector">
+        <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/board/vector17.svg" width={3} height={5.73047} unoptimized />
       </div>
-      <div
-        className="absolute inset-[9.08%_1.18%_90.65%_98.68%]"
-        data-node-id="3403:3237"
-        data-name="Vector"
-      >
-        <Image
-          alt=""
-          className="absolute block inset-0 max-w-none size-full"
-          src="/home/partners/vector46.svg"
-          width={2}
-          height={2.86523}
-          unoptimized
-        />
+      <div className="absolute inset-[7.9%_1.88%_91.79%_97.99%]" data-node-id="3870:16061" data-name="Vector">
+        <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/partners/vector46.svg" width={2} height={2.86523} unoptimized />
       </div>
-      <div
-        className="absolute inset-[6.64%_7.99%_92.82%_91.74%]"
-        data-node-id="3403:3238"
-        data-name="Vector"
-      >
-        <Image
-          alt=""
-          className="absolute block inset-0 max-w-none size-full"
-          src="/home/partners/vector47.svg"
-          width={4}
-          height={5.73047}
-          unoptimized
-        />
+      <div className="absolute inset-[5.11%_8.68%_94.27%_91.04%]" data-node-id="3870:16062" data-name="Vector">
+        <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/partners/vector47.svg" width={4} height={5.73047} unoptimized />
       </div>
-      <div
-        className="absolute flex inset-[13.04%_3.59%_86.79%_96.29%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3239"
-      >
+      <div className="absolute flex inset-[12.43%_4.28%_87.38%_95.6%] items-center justify-center [container-type:size]" data-node-id="3870:16063">
         <div className="flex-none h-[hypot(-59.7902cqw,57.9878cqh)] rotate-[46.07deg] w-[hypot(40.2098cqw,42.0122cqh)]">
           <div className="relative size-full" data-name="Vector">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/partners/vector34.svg"
-              width={1}
-              height={1.43262}
-              unoptimized
-            />
+            <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/partners/vector34.svg" width={1} height={1.43262} unoptimized />
           </div>
         </div>
       </div>
-      <div
-        className="absolute flex inset-[20.36%_1.82%_79.13%_97.8%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3240"
-      >
+      <div className="absolute flex inset-[20.8%_2.51%_78.61%_97.11%] items-center justify-center [container-type:size]" data-node-id="3870:16064">
         <div className="flex-none h-[hypot(-74.8359cqw,73.408cqh)] rotate-[46.07deg] w-[hypot(25.1641cqw,26.592cqh)]">
           <div className="relative size-full" data-name="Vector">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/partners/vector36.svg"
-              width={2}
-              height={5.73047}
-              unoptimized
-            />
+            <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/partners/vector36.svg" width={2} height={5.73047} unoptimized />
           </div>
         </div>
       </div>
-      <div
-        className="absolute flex inset-[14.49%_3.35%_85%_96.27%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3241"
-      >
+      <div className="absolute flex inset-[14.09%_4.04%_85.33%_95.58%] items-center justify-center [container-type:size]" data-node-id="3870:16065">
         <div className="flex-none h-[hypot(-74.8359cqw,73.408cqh)] rotate-[46.07deg] w-[hypot(25.1641cqw,26.592cqh)]">
           <div className="relative size-full" data-name="Vector">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/partners/vector37.svg"
-              width={2}
-              height={5.73047}
-              unoptimized
-            />
+            <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/partners/vector37.svg" width={2} height={5.73047} unoptimized />
           </div>
         </div>
       </div>
-      <div
-        className="absolute flex inset-[15.12%_3.68%_84.3%_95.89%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3242"
-      >
+      <div className="absolute flex inset-[14.81%_4.37%_84.52%_95.2%] items-center justify-center [container-type:size]" data-node-id="3870:16066">
         <div className="flex-none h-[hypot(-66.4723cqw,64.7931cqh)] rotate-[46.07deg] w-[hypot(33.5277cqw,35.2069cqh)]">
           <div className="relative size-full" data-name="Vector">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/partners/vector38.svg"
-              width={3}
-              height={5.73047}
-              unoptimized
-            />
+            <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/partners/vector38.svg" width={3} height={5.73047} unoptimized />
           </div>
         </div>
       </div>
-      <div
-        className="absolute flex inset-[15.19%_3.68%_84.39%_96.01%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3243"
-      >
+      <div className="absolute flex inset-[14.89%_4.37%_84.63%_95.31%] items-center justify-center [container-type:size]" data-node-id="3870:16067">
         <div className="flex-none h-[hypot(-69.0444cqw,67.4309cqh)] rotate-[46.07deg] w-[hypot(30.9556cqw,32.5691cqh)]">
           <div className="relative size-full" data-name="Vector">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/partners/vector39.svg"
-              width={2}
-              height={4.29785}
-              unoptimized
-            />
+            <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/partners/vector39.svg" width={2} height={4.29785} unoptimized />
           </div>
         </div>
       </div>
-      <div
-        className="absolute flex inset-[22.35%_3.03%_77.33%_96.73%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3244"
-      >
+      <div className="absolute flex inset-[23.08%_3.73%_76.55%_96.03%] items-center justify-center [container-type:size]" data-node-id="3870:16068">
         <div className="flex-none h-[hypot(-59.7902cqw,57.9878cqh)] rotate-[46.07deg] w-[hypot(40.2098cqw,42.0122cqh)]">
           <div className="relative size-full" data-name="Vector">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/partners/vector46.svg"
-              width={2}
-              height={2.86523}
-              unoptimized
-            />
+            <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/partners/vector46.svg" width={2} height={2.86523} unoptimized />
           </div>
         </div>
       </div>
-      <div
-        className="absolute flex inset-[13.85%_6.47%_85.5%_93.06%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3245"
-      >
+      <div className="absolute flex inset-[13.36%_7.16%_85.9%_92.36%] items-center justify-center [container-type:size]" data-node-id="3870:16069">
         <div className="flex-none h-[hypot(-59.7902cqw,57.9878cqh)] rotate-[46.07deg] w-[hypot(40.2098cqw,42.0122cqh)]">
           <div className="relative size-full" data-name="Vector">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/partners/vector47.svg"
-              width={4}
-              height={5.73047}
-              unoptimized
-            />
+            <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/partners/vector47.svg" width={4} height={5.73047} unoptimized />
           </div>
         </div>
       </div>
-      <div
-        className="absolute flex inset-[3.02%_17.9%_96.81%_81.98%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3246"
-      >
+      <div className="absolute flex inset-[0.97%_18.59%_98.84%_81.29%] items-center justify-center [container-type:size]" data-node-id="3870:16070">
         <div className="flex-none h-[hypot(-59.7902cqw,57.9878cqh)] rotate-[46.07deg] w-[hypot(40.2098cqw,42.0122cqh)]">
           <div className="relative size-full" data-name="Vector">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/board/vector15.svg"
-              width={1}
-              height={1.43262}
-              unoptimized
-            />
+            <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/board/vector15.svg" width={1} height={1.43262} unoptimized />
           </div>
         </div>
       </div>
-      <div
-        className="absolute flex inset-[10.34%_16.12%_89.15%_83.5%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3247"
-      >
+      <div className="absolute flex inset-[9.34%_16.82%_90.07%_82.8%] items-center justify-center [container-type:size]" data-node-id="3870:16071">
         <div className="flex-none h-[hypot(-74.8359cqw,73.408cqh)] rotate-[46.07deg] w-[hypot(25.1641cqw,26.592cqh)]">
           <div className="relative size-full" data-name="Vector">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/partners/vector36.svg"
-              width={2}
-              height={5.73047}
-              unoptimized
-            />
+            <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/partners/vector36.svg" width={2} height={5.73047} unoptimized />
           </div>
         </div>
       </div>
-      <div
-        className="absolute flex inset-[4.47%_17.65%_95.01%_81.97%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3248"
-      >
+      <div className="absolute flex inset-[2.63%_18.35%_96.78%_81.27%] items-center justify-center [container-type:size]" data-node-id="3870:16072">
         <div className="flex-none h-[hypot(-74.8359cqw,73.408cqh)] rotate-[46.07deg] w-[hypot(25.1641cqw,26.592cqh)]">
           <div className="relative size-full" data-name="Vector">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/board/vector16.svg"
-              width={2}
-              height={5.73047}
-              unoptimized
-            />
+            <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/board/vector16.svg" width={2} height={5.73047} unoptimized />
           </div>
         </div>
       </div>
-      <div
-        className="absolute flex inset-[9.17%_16.44%_90.25%_83.13%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3249"
-      >
+      <div className="absolute flex inset-[8%_17.14%_91.34%_82.43%] items-center justify-center [container-type:size]" data-node-id="3870:16073">
         <div className="flex-none h-[hypot(-66.4723cqw,64.7931cqh)] rotate-[46.07deg] w-[hypot(33.5277cqw,35.2069cqh)]">
           <div className="relative size-full" data-name="Vector">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/board/vector17.svg"
-              width={3}
-              height={5.73047}
-              unoptimized
-            />
+            <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/board/vector17.svg" width={3} height={5.73047} unoptimized />
           </div>
         </div>
       </div>
-      <div
-        className="absolute flex inset-[12.1%_19.69%_87.48%_80%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3250"
-      >
+      <div className="absolute flex inset-[11.35%_20.38%_88.17%_79.31%] items-center justify-center [container-type:size]" data-node-id="3870:16074">
         <div className="flex-none h-[hypot(-69.0444cqw,67.4309cqh)] rotate-[46.07deg] w-[hypot(30.9556cqw,32.5691cqh)]">
           <div className="relative size-full" data-name="Vector">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/partners/vector39.svg"
-              width={2}
-              height={4.29785}
-              unoptimized
-            />
+            <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/partners/vector39.svg" width={2} height={4.29785} unoptimized />
           </div>
         </div>
       </div>
-      <div
-        className="absolute flex inset-[12.33%_17.34%_87.34%_82.42%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3251"
-      >
+      <div className="absolute flex inset-[11.62%_18.03%_88.01%_81.73%] items-center justify-center [container-type:size]" data-node-id="3870:16075">
         <div className="flex-none h-[hypot(-59.7902cqw,57.9878cqh)] rotate-[46.07deg] w-[hypot(40.2098cqw,42.0122cqh)]">
           <div className="relative size-full" data-name="Vector">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/partners/vector46.svg"
-              width={2}
-              height={2.86523}
-              unoptimized
-            />
+            <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/partners/vector46.svg" width={2} height={2.86523} unoptimized />
           </div>
         </div>
       </div>
-      <div
-        className="absolute flex inset-[3.83%_20.77%_95.52%_78.75%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3252"
-      >
+      <div className="absolute flex inset-[1.9%_21.47%_97.36%_78.06%] items-center justify-center [container-type:size]" data-node-id="3870:16076">
         <div className="flex-none h-[hypot(-59.7902cqw,57.9878cqh)] rotate-[46.07deg] w-[hypot(40.2098cqw,42.0122cqh)]">
           <div className="relative size-full" data-name="Vector">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/partners/vector47.svg"
-              width={4}
-              height={5.73047}
-              unoptimized
-            />
+            <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/partners/vector47.svg" width={4} height={5.73047} unoptimized />
           </div>
         </div>
       </div>
-      <div
-        className="absolute inset-[44.95%_79.17%_54.51%_20.69%]"
-        data-node-id="3403:3253"
-        data-name="Vector"
-      >
-        <Image
-          alt=""
-          className="absolute block inset-0 max-w-none size-full"
-          src="/home/partners/vector37.svg"
-          width={2}
-          height={5.73047}
-          unoptimized
-        />
-      </div>
-      <div
-        className="absolute inset-[47.83%_73.13%_51.77%_26.74%]"
-        data-node-id="3403:3254"
-        data-name="Vector"
-      >
-        <Image
-          alt=""
-          className="absolute block inset-0 max-w-none size-full"
-          src="/home/board/vector19.svg"
-          width={2}
-          height={4.29785}
-          unoptimized
-        />
-      </div>
-      <div
-        className="absolute inset-[51.8%_89.51%_47.8%_10.35%]"
-        data-node-id="3403:3255"
-        data-name="Vector"
-      >
-        <Image
-          alt=""
-          className="absolute block inset-0 max-w-none size-full"
-          src="/home/partners/vector39.svg"
-          width={2}
-          height={4.29785}
-          unoptimized
-        />
-      </div>
-      <div
-        className="absolute inset-[54.44%_76.25%_45.02%_23.47%]"
-        data-node-id="3403:3256"
-        data-name="Vector"
-      >
-        <Image
-          alt=""
-          className="absolute block inset-0 max-w-none size-full"
-          src="/home/partners/vector47.svg"
-          width={4}
-          height={5.73047}
-          unoptimized
-        />
-      </div>
-      <div
-        className="absolute flex inset-[86.39%_98.21%_13.39%_1.39%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3257"
-      >
-        <div className="flex-none h-[hypot(-97.9616cqw,14.5901cqh)] rotate-[86.59deg] w-[hypot(2.03839cqw,85.4099cqh)]">
-          <div className="relative size-full" data-name="Vector">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/partners/vector36.svg"
-              width={2}
-              height={5.73047}
-              unoptimized
-            />
-          </div>
-        </div>
-      </div>
-      <div
-        className="absolute flex inset-[82.51%_97.16%_17.26%_2.43%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3258"
-      >
-        <div className="flex-none h-[hypot(-97.9616cqw,14.5901cqh)] rotate-[86.59deg] w-[hypot(2.03839cqw,85.4099cqh)]">
-          <div className="relative size-full" data-name="Vector">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/partners/vector37.svg"
-              width={2}
-              height={5.73047}
-              unoptimized
-            />
-          </div>
-        </div>
-      </div>
-      <div
-        className="absolute inset-[48.88%_84.38%_50.57%_15.42%]"
-        data-node-id="3403:3259"
-        data-name="Vector"
-      >
-        <Image
-          alt=""
-          className="absolute block inset-0 max-w-none size-full"
-          src="/home/board/vector17.svg"
-          width={3}
-          height={5.73047}
-          unoptimized
-        />
-      </div>
-      <div
-        className="absolute flex inset-[37.33%_90.84%_62.26%_8.75%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3260"
-      >
+      <div className="absolute flex inset-[40.22%_91.53%_59.32%_8.06%] items-center justify-center [container-type:size]" data-node-id="3870:16077">
         <div className="flex-none h-[hypot(-96.0047cqw,7.86911cqh)] rotate-[86.59deg] w-[hypot(3.99533cqw,92.1309cqh)]">
           <div className="relative size-full" data-name="Vector">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/partners/vector47.svg"
-              width={4}
-              height={5.73047}
-              unoptimized
-            />
+            <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/partners/vector47.svg" width={4} height={5.73047} unoptimized />
           </div>
         </div>
       </div>
-      <div
-        className="absolute flex inset-[11.88%_84.74%_88%_15.17%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3261"
-      >
+      <div className="absolute flex inset-[11.1%_85.44%_88.76%_14.47%] items-center justify-center [container-type:size]" data-node-id="3870:16078">
         <div className="-scale-x-100 flex-none h-[hypot(-23.1527cqw,-76.8473cqh)] rotate-[163.23deg] w-[hypot(76.8473cqw,-23.1527cqh)]">
           <div className="relative size-full" data-name="Vector">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/board/vector24.svg"
-              width={1}
-              height={1}
-              unoptimized
-            />
+            <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/board/vector24.svg" width={1} height={1} unoptimized />
           </div>
         </div>
       </div>
-      <div
-        className="absolute flex inset-[10.69%_83.93%_88.9%_15.85%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3262"
-      >
+      <div className="absolute flex inset-[9.74%_84.63%_89.79%_15.16%] items-center justify-center [container-type:size]" data-node-id="3870:16079">
         <div className="-scale-x-100 flex-none h-[hypot(-37.5999cqw,-86.9081cqh)] rotate-[163.23deg] w-[hypot(62.4001cqw,-13.0919cqh)]">
           <div className="relative size-full" data-name="Vector">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/board/vector25.svg"
-              width={2}
-              height={4}
-              unoptimized
-            />
+            <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/board/vector25.svg" width={2} height={4} unoptimized />
           </div>
         </div>
       </div>
-      <div
-        className="absolute flex inset-[10.09%_83.92%_89.47%_15.8%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3263"
-      >
+      <div className="absolute flex inset-[9.05%_84.62%_90.44%_15.11%] items-center justify-center [container-type:size]" data-node-id="3870:16080">
         <div className="-scale-x-100 flex-none h-[hypot(-28.6585cqw,-81.5687cqh)] rotate-[163.23deg] w-[hypot(71.3415cqw,-18.4313cqh)]">
           <div className="relative size-full" data-name="Vector">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/board/vector26.svg"
-              width={3}
-              height={4}
-              unoptimized
-            />
+            <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/board/vector26.svg" width={3} height={4} unoptimized />
           </div>
         </div>
       </div>
-      <div
-        className="absolute flex inset-[10.18%_83.92%_89.5%_15.89%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3264"
-      >
+      <div className="absolute flex inset-[9.16%_84.62%_90.47%_15.19%] items-center justify-center [container-type:size]" data-node-id="3870:16081">
         <div className="-scale-x-100 flex-none h-[hypot(-31.1258cqw,-83.2741cqh)] rotate-[163.23deg] w-[hypot(68.8742cqw,-16.7259cqh)]">
           <div className="relative size-full" data-name="Vector">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/board/vector27.svg"
-              width={2}
-              height={3}
-              unoptimized
-            />
+            <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/board/vector27.svg" width={2} height={3} unoptimized />
           </div>
         </div>
       </div>
-      <div
-        className="absolute flex inset-[12.31%_92.71%_87.19%_6.88%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3265"
-      >
+      <div className="absolute flex inset-[11.59%_93.41%_87.84%_6.18%] items-center justify-center [container-type:size]" data-node-id="3870:16082">
         <div className="-scale-x-100 flex-none h-[hypot(-19.4214cqw,-72.6427cqh)] rotate-[163.23deg] w-[hypot(80.5786cqw,-27.3573cqh)]">
           <div className="relative size-full" data-name="Vector">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/board/vector28.svg"
-              width={5}
-              height={4}
-              unoptimized
-            />
+            <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/board/vector28.svg" width={5} height={4} unoptimized />
           </div>
         </div>
       </div>
-      <div
-        className="absolute flex inset-[9.83%_86.66%_89.7%_12.99%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3266"
-      >
+      <div className="absolute flex inset-[8.76%_87.36%_90.7%_12.3%] items-center justify-center [container-type:size]" data-node-id="3870:16083">
         <div className="-scale-x-100 flex-none h-[hypot(-23.1527cqw,-76.8473cqh)] rotate-[163.23deg] w-[hypot(76.8473cqw,-23.1527cqh)]">
           <div className="relative size-full" data-name="Vector">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/board/vector29.svg"
-              width={4}
-              height={4}
-              unoptimized
-            />
+            <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/board/vector29.svg" width={4} height={4} unoptimized />
           </div>
         </div>
       </div>
-      <div
-        className="absolute flex inset-[43.76%_30.21%_55.86%_69.58%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3267"
-      >
+      <div className="absolute flex inset-[47.57%_30.9%_52%_68.89%] items-center justify-center [container-type:size]" data-node-id="3870:16084">
         <div className="-rotate-180 -scale-x-100 flex-none h-[100cqh] w-[100cqw]">
           <div className="relative size-full" data-name="Vector">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/board/vector30.svg"
-              width={3}
-              height={4}
-              unoptimized
-            />
+            <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/board/vector30.svg" width={3} height={4} unoptimized />
           </div>
         </div>
       </div>
-      <div
-        className="absolute bottom-[58.98%] flex items-center justify-center left-3/4 right-[24.72%] top-[40.93%] [container-type:size]"
-        data-node-id="3403:3268"
-      >
+      <div className="absolute flex inset-[44.32%_25.42%_55.57%_74.31%] items-center justify-center [container-type:size]" data-node-id="3870:16085">
         <div className="-rotate-180 -scale-x-100 flex-none h-[100cqh] w-[100cqw]">
           <div className="relative size-full" data-name="Vector">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/board/vector31.svg"
-              width={4}
-              height={1}
-              unoptimized
-            />
+            <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/board/vector31.svg" width={4} height={1} unoptimized />
           </div>
         </div>
       </div>
-      <div
-        className="absolute flex inset-[40.36%_27.85%_59.26%_72.01%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3269"
-      >
+      <div className="absolute flex inset-[43.68%_28.54%_55.89%_71.32%] items-center justify-center [container-type:size]" data-node-id="3870:16086">
         <div className="-rotate-180 -scale-x-100 flex-none h-[100cqh] w-[100cqw]">
           <div className="relative size-full" data-name="Vector">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/board/vector32.svg"
-              width={2}
-              height={4}
-              unoptimized
-            />
+            <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/board/vector32.svg" width={2} height={4} unoptimized />
           </div>
         </div>
       </div>
-      <div
-        className="absolute flex inset-[43.67%_29.79%_56.05%_70%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3270"
-      >
+      <div className="absolute flex inset-[47.46%_30.49%_52.22%_69.31%] items-center justify-center [container-type:size]" data-node-id="3870:16087">
         <div className="-rotate-180 -scale-x-100 flex-none h-[100cqh] w-[100cqw]">
           <div className="relative size-full" data-name="Vector">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/board/vector33.svg"
-              width={3}
-              height={3}
-              unoptimized
-            />
+            <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/board/vector33.svg" width={3} height={3} unoptimized />
           </div>
         </div>
       </div>
-      <div
-        className="absolute flex inset-[43.76%_21.25%_56.14%_78.47%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3271"
-      >
+      <div className="absolute flex inset-[47.57%_21.94%_52.32%_77.78%] items-center justify-center [container-type:size]" data-node-id="3870:16088">
         <div className="flex-none h-[100cqh] rotate-180 w-[100cqw]">
           <div className="relative size-full" data-name="Vector">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/board/vector31.svg"
-              width={4}
-              height={1}
-              unoptimized
-            />
+            <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/board/vector31.svg" width={4} height={1} unoptimized />
           </div>
         </div>
       </div>
-      <div
-        className="absolute flex inset-[52.23%_16.17%_47.25%_83.44%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3272"
-      >
+      <div className="absolute flex inset-[44.11%_17.46%_55.29%_82.15%] items-center justify-center [container-type:size]" data-node-id="3870:16089">
         <div className="-scale-x-100 flex-none h-[hypot(40.3445cqw,59.6555cqh)] rotate-[-34.07deg] w-[hypot(-59.6555cqw,40.3445cqh)]">
           <div className="relative size-full" data-name="Vector">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/board/vector35.svg"
-              width={4}
-              height={4}
-              unoptimized
-            />
+            <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/board/vector35.svg" width={4} height={4} unoptimized />
           </div>
         </div>
       </div>
-      <div
-        className="absolute flex inset-[48.3%_4.75%_51.18%_94.86%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3273"
-      >
-        <div className="-scale-x-100 flex-none h-[hypot(40.3445cqw,59.6555cqh)] rotate-[-34.07deg] w-[hypot(-59.6555cqw,40.3445cqh)]">
-          <div className="relative size-full" data-name="Vector">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/board/vector35.svg"
-              width={4}
-              height={4}
-              unoptimized
-            />
-          </div>
-        </div>
-      </div>
-      <div
-        className="absolute flex inset-[40.74%_16.77%_58.74%_82.85%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3274"
-      >
-        <div className="-scale-x-100 flex-none h-[hypot(40.3445cqw,59.6555cqh)] rotate-[-34.07deg] w-[hypot(-59.6555cqw,40.3445cqh)]">
-          <div className="relative size-full" data-name="Vector">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/board/vector35.svg"
-              width={4}
-              height={4}
-              unoptimized
-            />
-          </div>
-        </div>
-      </div>
-      <div
-        className="absolute flex inset-[45.91%_7.61%_53.75%_92.16%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3275"
-      >
+      <div className="absolute flex inset-[50.02%_8.31%_49.59%_91.46%] items-center justify-center [container-type:size]" data-node-id="3870:16090">
         <div className="-scale-x-100 flex-none h-[hypot(50.3583cqw,68.9246cqh)] rotate-[-34.07deg] w-[hypot(-49.6417cqw,31.0754cqh)]">
           <div className="relative size-full" data-name="Vector">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/board/vector36.svg"
-              width={2}
-              height={3}
-              unoptimized
-            />
+            <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/board/vector36.svg" width={2} height={3} unoptimized />
           </div>
         </div>
       </div>
-      <div
-        className="absolute flex h-[381.351px] items-center justify-center left-[calc(75%-28.23px)] top-[142.15px] w-[550.215px]"
-        data-node-id="3403:3276"
-      >
-        <div className="-scale-y-100 flex-none rotate-[171.26deg]">
-          <div className="h-[307.512px] relative w-[509.4px]">
+      <div className="absolute flex inset-[12.88%_-10.55%_45.89%_72.35%] items-center justify-center [container-type:size]" data-node-id="3870:16091">
+        <div className="-scale-x-100 flex-none h-[hypot(8.49311cqw,79.7012cqh)] rotate-[-8.74deg] w-[hypot(-91.5069cqw,20.2988cqh)]">
+          <div className="relative size-full">
             <div className="absolute inset-[-12.03%_-7.26%]">
-              <Image
-                alt=""
-                className="block max-w-none size-full"
-                src="/home/board/vector633.svg"
-                width={583.4}
-                height={381.512}
-                unoptimized
-              />
+              <Image alt="" className="block max-w-none size-full" src="/home/board/final-vector633.svg" width={583.4} height={381.512} unoptimized />
             </div>
           </div>
         </div>
       </div>
-      <div
-        className="absolute flex h-[601.155px] items-center justify-center left-[calc(58.33%+45.63px)] top-[-51.18px] w-[681.407px]"
-        data-node-id="3403:3277"
-      >
-        <div className="-scale-y-100 flex-none rotate-[171.26deg]">
-          <div className="h-[514.382px] relative w-[610.328px]">
+      <div className="absolute flex inset-[-8.02%_-8.13%_43.03%_60.81%] items-center justify-center [container-type:size]" data-node-id="3870:16092">
+        <div className="-scale-x-100 flex-none h-[hypot(11.4714cqw,84.5719cqh)] rotate-[-8.74deg] w-[hypot(-88.5286cqw,15.4281cqh)]">
+          <div className="relative size-full">
             <div className="absolute inset-[-7.19%_-6.06%]">
-              <Image
-                alt=""
-                className="block max-w-none size-full"
-                src="/home/board/vector634.svg"
-                width={684.328}
-                height={588.382}
-                unoptimized
-              />
+              <Image alt="" className="block max-w-none size-full" src="/home/board/final-vector634.svg" width={684.328} height={588.382} unoptimized />
             </div>
           </div>
         </div>
       </div>
-      <div
-        className="absolute h-[165.755px] left-[calc(41.67%+36px)] top-[91px] w-[167.679px]"
-        data-node-id="3403:3278"
-        data-name="bg_star"
-      >
+      <div className="absolute inset-[7.35%_44.19%_74.73%_44.17%]" data-node-id="3870:16093" data-name="bg_star">
         <div className="absolute inset-[-7.24%_-7.16%]">
-          <Image
-            alt=""
-            className="block max-w-none size-full"
-            src="/home/board/bg-star.svg"
-            width={191.679}
-            height={189.755}
-            unoptimized
-          />
+          <Image alt="" className="block max-w-none size-full" src="/home/board/final-bgstar.svg" width={191.679} height={189.755} unoptimized />
         </div>
       </div>
-      <div
-        className="absolute h-[772.617px] left-[-178px] top-[-158px] w-[553.855px]"
-        data-node-id="3403:3318"
-      >
+      <div className="absolute inset-[-19.57%_72.93%_36.04%_-11.39%]" data-node-id="3870:16132">
         <div className="absolute inset-[-4.79%_-6.68%]">
-          <Image
-            alt=""
-            className="block max-w-none size-full"
-            src="/home/board/vector630.svg"
-            width={627.855}
-            height={846.617}
-            unoptimized
-          />
+          <Image alt="" className="block max-w-none size-full" src="/home/board/final-vector630.svg" width={627.855} height={846.617} unoptimized />
         </div>
       </div>
-      <div
-        className="absolute flex h-[563.114px] items-center justify-center left-[-297px] top-[-44px] w-[576.334px]"
-        data-node-id="3403:3319"
-      >
-        <div className="flex-none rotate-[5.83deg]">
-          <div className="h-[512.198px] relative w-[527px]">
+      <div className="absolute flex inset-[-7.24%_79.63%_46.37%_-19.65%] items-center justify-center [container-type:size]" data-node-id="3870:16133">
+        <div className="flex-none h-[hypot(-9.03363cqw,90.4871cqh)] rotate-[5.83deg] w-[hypot(90.9664cqw,9.5129cqh)]">
+          <div className="relative size-full">
             <div className="absolute inset-[-7.22%_-7.02%]">
-              <Image
-                alt=""
-                className="block max-w-none size-full"
-                src="/home/board/vector631.svg"
-                width={601}
-                height={586.198}
-                unoptimized
-              />
+              <Image alt="" className="block max-w-none size-full" src="/home/board/final-vector631.svg" width={601} height={586.198} unoptimized />
             </div>
           </div>
         </div>
       </div>
-      <div
-        className="absolute left-[calc(25%+42px)] size-[34px] top-[200px]"
-        data-node-id="3403:3320"
-      >
-        <div className="absolute inset-[-50.29%]">
-          <Image
-            alt=""
-            className="block max-w-none size-full"
-            src="/home/board/star26.svg"
-            width={68.1979}
-            height={68.1979}
-            unoptimized
-          />
-        </div>
-      </div>
-      <div
-        className="absolute left-[calc(66.67%+35px)] size-[32px] top-[122px]"
-        data-node-id="3403:3321"
-      >
-        <div className="absolute inset-[-53.43%]">
-          <Image
-            alt=""
-            className="block max-w-none size-full"
-            src="/home/board/star27.svg"
-            width={66.1979}
-            height={66.1979}
-            unoptimized
-          />
-        </div>
-      </div>
-      <div
-        className="absolute left-[calc(75%+12px)] size-[29px] top-[422px]"
-        data-node-id="3403:3322"
-      >
-        <div className="absolute inset-[-58.96%]">
-          <Image
-            alt=""
-            className="block max-w-none size-full"
-            src="/home/board/star28.svg"
-            width={63.1979}
-            height={63.1979}
-            unoptimized
-          />
-        </div>
-      </div>
-      <div
-        className="absolute flex inset-[28.64%_82.75%_59.6%_5.28%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3323"
-      >
+      <div className="absolute flex inset-[30.27%_83.44%_56.27%_4.58%] items-center justify-center [container-type:size]" data-node-id="3870:16134">
         <div className="flex-none h-[hypot(97.2734cqw,-5.38017cqh)] rotate-[-92.29deg] w-[hypot(-2.72659cqw,-94.6198cqh)]">
           <div className="relative size-full" data-name="bg_constellation">
             <div className="absolute inset-[-7.12%_-9.93%_-7.12%_-9.99%]">
-              <Image
-                alt=""
-                className="block max-w-none size-full"
-                src="/home/board/bg-constellation.svg"
-                width={141.336}
-                height={191.772}
-                unoptimized
-              />
+              <Image alt="" className="block max-w-none size-full" src="/home/board/final-bgconstellation.svg" width={141.336} height={191.772} unoptimized />
             </div>
           </div>
         </div>
       </div>
-      <div
-        className="absolute flex inset-[15.5%_7.88%_65.42%_79.79%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3344"
-      >
+      <div className="absolute flex inset-[10.27%_5.1%_67.91%_82.57%] items-center justify-center [container-type:size]" data-node-id="3870:16155">
         <div className="flex-none h-[hypot(-39.7785cqw,75.4365cqh)] rotate-[24.88deg] w-[hypot(60.2215cqw,24.5635cqh)]">
           <div className="relative size-full" data-name="bg_constellation">
             <div className="absolute inset-[-7.12%_-9.93%_-7.12%_-9.99%]">
-              <Image
-                alt=""
-                className="block max-w-none size-full"
-                src="/home/board/bg-constellation1.svg"
-                width={141.336}
-                height={191.772}
-                unoptimized
-              />
+              <Image alt="" className="block max-w-none size-full" src="/home/board/final-bgconstellation1.svg" width={141.336} height={191.772} unoptimized />
             </div>
           </div>
         </div>
       </div>
-      <div
-        className="absolute flex inset-[24.57%_77.91%_69.07%_17.43%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3363"
-      >
-        <div className="flex-none h-[hypot(58.1813cqw,58.6668cqh)] rotate-[-44.71deg] w-[hypot(41.8187cqw,-41.3332cqh)]">
+      <div className="absolute flex inset-[37.41%_75.27%_55.32%_20.07%] items-center justify-center [container-type:size]" data-node-id="3870:16174">
+        <div className="flex-none h-[hypot(58.1814cqw,58.6669cqh)] rotate-[-44.71deg] w-[hypot(41.8186cqw,-41.3331cqh)]">
           <div className="relative size-full" data-name="asset_red-triangle">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/board/asset-red-triangle.svg"
-              width={39.5262}
-              height={55.5441}
-              unoptimized
-            />
+            <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/board/final-assetredtriangle.svg" width={39.526} height={55.5442} unoptimized />
           </div>
         </div>
       </div>
-      <div
-        className="absolute flex inset-[40.93%_13.42%_51.28%_80.49%] items-center justify-center [container-type:size]"
-        data-node-id="3403:3369"
-      >
+      <div className="absolute flex inset-[25.84%_16.89%_68.19%_79.03%] items-center justify-center [container-type:size]" data-node-id="3870:16180">
         <div className="flex-none h-[hypot(-71.902cqw,35.4867cqh)] rotate-[65.13deg] w-[hypot(28.098cqw,64.5133cqh)]">
           <div className="relative size-full" data-name="asset_yellow-triangle">
-            <Image
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/home/board/asset-yellow-triangle.svg"
-              width={58.6556}
-              height={69.5907}
-              unoptimized
-            />
+            <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/board/final-assetyellowtriangle.svg" width={39.3144} height={46.6437} unoptimized />
           </div>
         </div>
       </div>
-      <div
-        className="absolute inset-[42.53%_75.14%_52.1%_21.39%]"
-        data-node-id="3403:3375"
-        data-name="asset_blue-triangle"
-      >
-        <Image
-          alt=""
-          className="absolute block inset-0 max-w-none size-full"
-          src="/home/board/asset-blue-triangle.svg"
-          width={50}
-          height={56.7565}
-          unoptimized
-        />
+      <div className="absolute inset-[23.24%_84.7%_71.57%_12.36%]" data-node-id="3870:16186" data-name="asset_blue-triangle">
+        <Image alt="" className="absolute block inset-0 max-w-none size-full" src="/home/board/final-assetbluetriangle.svg" width={42.2859} height={48} unoptimized />
       </div>
     </>
   );
@@ -2645,13 +1967,13 @@ export function PartnersArtwork() {
 export function BoardFrame() {
   return (
     <div
-      className="pointer-events-none absolute inset-0 hidden opacity-55 lg:block"
+      className="pointer-events-none absolute inset-0 hidden lg:block"
       aria-hidden="true"
     >
       <Image
-        src="/home/board/border.svg"
-        width={1362}
-        height={412}
+        src="/home/board/final-border.svg"
+        width={1361.6}
+        height={412.054}
         alt=""
         className="size-full"
         unoptimized
@@ -2660,7 +1982,33 @@ export function BoardFrame() {
   );
 }
 
-export function PartnerOrbitArtwork() {
+function OrbitLogo({
+  partner, usePublished, original, className, width, height,
+}: {
+  partner?: HomePartner;
+  usePublished: boolean;
+  original: keyof typeof partnerMedia;
+  className: string;
+  width: number;
+  height: number;
+}) {
+  if (usePublished && !partner?.logo) return null;
+  const publishedLogo = usePublished && partner?.logo !== original ? partner?.logo : undefined;
+  return (
+    <Image
+      alt=""
+      src={publishedLogo || partnerMedia[original]}
+      unoptimized={Boolean(publishedLogo)}
+      placeholder={publishedLogo ? "empty" : "blur"}
+      width={width}
+      height={height}
+      sizes="(min-width:1440px) 15vw, 180px"
+      className={publishedLogo ? "absolute inset-0 size-full object-contain" : className}
+    />
+  );
+}
+
+export function PartnerOrbitArtwork({ partners }: { partners?: readonly HomePartner[] }) {
   return (
     <>
       <div
@@ -2762,14 +2110,13 @@ export function PartnerOrbitArtwork() {
             data-node-id="3483:41445"
             data-name="img_gcash"
           >
-            <Image
-              alt=""
+            <OrbitLogo
+              partner={partners?.[0]}
+              usePublished={partners !== undefined}
+              original="/home/partners/img-gcash.png"
               className="absolute inset-0 max-w-none object-cover pointer-events-none size-full"
-              src={partnerMedia["/home/partners/img-gcash.png"]}
-              placeholder="blur"
               width={1000}
               height={1000}
-              sizes="(min-width:1440px) 15vw, 180px"
             />
           </div>
         </div>
@@ -2803,14 +2150,13 @@ export function PartnerOrbitArtwork() {
             data-node-id="3483:41448"
             data-name="img_blinc"
           >
-            <Image
-              alt=""
+            <OrbitLogo
+              partner={partners?.[1]}
+              usePublished={partners !== undefined}
+              original="/home/partners/img-blinc.png"
               className="absolute inset-0 max-w-none object-cover pointer-events-none size-full"
-              src={partnerMedia["/home/partners/img-blinc.png"]}
-              placeholder="blur"
               width={2468}
               height={1060}
-              sizes="(min-width:1440px) 15vw, 180px"
             />
           </div>
         </div>
@@ -2844,14 +2190,13 @@ export function PartnerOrbitArtwork() {
             data-node-id="3483:41451"
             data-name="img_bpi"
           >
-            <Image
-              alt=""
+            <OrbitLogo
+              partner={partners?.[2]}
+              usePublished={partners !== undefined}
+              original="/home/partners/img-bpi.png"
               className="absolute inset-0 max-w-none object-cover pointer-events-none size-full"
-              src={partnerMedia["/home/partners/img-bpi.png"]}
-              placeholder="blur"
               width={1000}
               height={1000}
-              sizes="(min-width:1440px) 15vw, 180px"
             />
           </div>
         </div>
@@ -3026,14 +2371,13 @@ export function PartnerOrbitArtwork() {
             data-name="img_devcon"
           >
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
-              <Image
-                alt=""
+              <OrbitLogo
+                partner={partners?.[3]}
+                usePublished={partners !== undefined}
+                original="/home/partners/img-devcon.png"
                 className="absolute h-[332.31%] left-0 max-w-none top-[-109.23%] w-full"
-                src={partnerMedia["/home/partners/img-devcon.png"]}
-                placeholder="blur"
                 width={1080}
                 height={1080}
-                sizes="(min-width:1440px) 15vw, 180px"
               />
             </div>
           </div>
@@ -3068,14 +2412,13 @@ export function PartnerOrbitArtwork() {
             data-node-id="3483:41464"
             data-name="img_course-hero"
           >
-            <Image
-              alt=""
+            <OrbitLogo
+              partner={partners?.[4]}
+              usePublished={partners !== undefined}
+              original="/home/partners/img-course-hero.png"
               className="absolute inset-0 max-w-none object-cover pointer-events-none size-full"
-              src={partnerMedia["/home/partners/img-course-hero.png"]}
-              placeholder="blur"
               width={1622}
               height={900}
-              sizes="(min-width:1440px) 15vw, 180px"
             />
           </div>
         </div>
@@ -3109,14 +2452,13 @@ export function PartnerOrbitArtwork() {
             data-node-id="3483:41467"
             data-name="img_whitecloak"
           >
-            <Image
-              alt=""
+            <OrbitLogo
+              partner={partners?.[5]}
+              usePublished={partners !== undefined}
+              original="/home/partners/img-whitecloak.png"
               className="absolute inset-0 max-w-none object-cover pointer-events-none size-full"
-              src={partnerMedia["/home/partners/img-whitecloak.png"]}
-              placeholder="blur"
               width={2003}
               height={1251}
-              sizes="(min-width:1440px) 15vw, 180px"
             />
           </div>
         </div>
@@ -3150,14 +2492,13 @@ export function PartnerOrbitArtwork() {
             data-node-id="3483:41470"
             data-name="img_symph"
           >
-            <Image
-              alt=""
+            <OrbitLogo
+              partner={partners?.[6]}
+              usePublished={partners !== undefined}
+              original="/home/partners/img-symph.png"
               className="absolute inset-0 max-w-none object-cover pointer-events-none size-full"
-              src={partnerMedia["/home/partners/img-symph.png"]}
-              placeholder="blur"
               width={825}
               height={402}
-              sizes="(min-width:1440px) 15vw, 180px"
             />
           </div>
         </div>
@@ -3191,14 +2532,13 @@ export function PartnerOrbitArtwork() {
             data-node-id="3483:41473"
             data-name="img_datacamp"
           >
-            <Image
-              alt=""
+            <OrbitLogo
+              partner={partners?.[7]}
+              usePublished={partners !== undefined}
+              original="/home/partners/img-datacamp.png"
               className="absolute inset-0 max-w-none object-contain pointer-events-none size-full"
-              src={partnerMedia["/home/partners/img-datacamp.png"]}
-              placeholder="blur"
               width={600}
               height={166}
-              sizes="(min-width:1440px) 15vw, 180px"
             />
           </div>
         </div>
@@ -3232,14 +2572,13 @@ export function PartnerOrbitArtwork() {
             data-node-id="3483:41476"
             data-name="img_prosple"
           >
-            <Image
-              alt=""
+            <OrbitLogo
+              partner={partners?.[8]}
+              usePublished={partners !== undefined}
+              original="/home/partners/img-prosple.png"
               className="absolute inset-0 max-w-none object-cover pointer-events-none size-full"
-              src={partnerMedia["/home/partners/img-prosple.png"]}
-              placeholder="blur"
               width={4096}
               height={1239}
-              sizes="(min-width:1440px) 15vw, 180px"
             />
           </div>
         </div>
@@ -3273,14 +2612,13 @@ export function PartnerOrbitArtwork() {
             data-node-id="3483:41479"
             data-name="img_home-credit"
           >
-            <Image
-              alt=""
+            <OrbitLogo
+              partner={partners?.[9]}
+              usePublished={partners !== undefined}
+              original="/home/partners/img-home-credit.png"
               className="absolute inset-0 max-w-none object-cover pointer-events-none size-full"
-              src={partnerMedia["/home/partners/img-home-credit.png"]}
-              placeholder="blur"
               width={1764}
               height={781}
-              sizes="(min-width:1440px) 15vw, 180px"
             />
           </div>
         </div>

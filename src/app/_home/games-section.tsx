@@ -7,7 +7,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   homeButtonClass,
   homeGames,
-  homeHeadingClass,
+  figmaHeadingClass,
   type HomeGame,
 } from "@/app/_home/home-config";
 
@@ -26,14 +26,14 @@ function GameIcon({
           : "relative h-14 w-[68px] shrink-0 overflow-hidden rounded-xl"
       }
     >
-      <Image
+      {game.icon && <Image
         src={game.icon}
         width={400}
         height={400}
         alt=""
         unoptimized
         className={`absolute max-w-none ${game.iconClass}`}
-      />
+      />}
     </span>
   );
 }
@@ -46,7 +46,7 @@ function GameRowContent({ game }: { game: HomeGame }) {
         <span className="text-lg leading-snug font-semibold text-[#f5f3fa] sm:text-xl">
           {game.title}
         </span>
-        <span className="truncate text-sm leading-relaxed text-[#b5accb]">
+        <span className="text-sm leading-snug text-[#c5b9ee] sm:text-base">
           {game.description}
         </span>
         <span className="flex items-center gap-1 text-xs leading-relaxed text-[#9c91b3]">
@@ -67,22 +67,21 @@ function GameRowContent({ game }: { game: HomeGame }) {
 function GameDetail({ game }: { game: HomeGame }) {
   const details = game.details;
   if (!details) return null;
+  const localCover = contentMedia[details.cover as keyof typeof contentMedia];
 
   return (
     <div className="flex w-full flex-col gap-4 text-sm leading-relaxed text-[#d7d0e4]">
       <div className="relative h-28 shrink-0 overflow-hidden rounded-xl">
-        <Image
-          src={
-            contentMedia[details.cover as keyof typeof contentMedia] ??
-            details.cover
-          }
-          placeholder="blur"
+        {details.cover && <Image
+          src={localCover ?? details.cover}
+          placeholder={localCover ? "blur" : "empty"}
+          unoptimized={!localCover}
           width={details.coverWidth}
           height={details.coverHeight}
           alt=""
           sizes="(min-width:1024px) 540px, 90vw"
           className="absolute inset-0 h-full w-full object-cover"
-        />
+        />}
         <div className="absolute inset-0 bg-linear-to-b from-transparent to-black/75" />
         <div className="absolute right-4 bottom-3 left-4 flex items-center gap-3">
           <GameIcon game={game} small />
@@ -128,17 +127,14 @@ function GameDetail({ game }: { game: HomeGame }) {
         </span>
         <div>
           <p className="text-xs font-medium text-[#8377ac]">Made by</p>
-          <p className="font-semibold text-[#ede9fe]">GDG Game Dev Team</p>
+          <p className="font-semibold text-[#ede9fe]">{game.creator === "Gamedev name" ? "GDG Game Dev Team" : game.creator}</p>
         </div>
-        <p className="ml-auto text-xs font-medium text-[#8377ac]">
-          GDG on Campus - PLM · 2025
-        </p>
       </div>
     </div>
   );
 }
 
-function GamesPanel() {
+function GamesPanel({ games }: { games: readonly HomeGame[] }) {
   const [selectedGame, setSelectedGame] = useState<HomeGame | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -158,11 +154,11 @@ function GamesPanel() {
   }
 
   const rowClass =
-    "flex min-h-[92px] w-full items-center gap-3 rounded-xl border border-[#b6a1dc]/15 bg-white/3 px-4 py-3";
+    "flex min-h-[92px] w-full items-center gap-3 rounded-xl border border-[#c5b9ee]/30 bg-linear-to-br from-white/9 to-white/3 px-4 py-3 shadow-[inset_0_0_15px_#c5b9ee15] sm:gap-5 lg:min-h-[clamp(6rem,8.88vw,8rem)] lg:px-6";
 
   return (
     <div
-      className={`relative flex min-h-0 w-full min-w-0 max-h-full flex-col gap-4 rounded-2xl border border-[#b6a1dc]/25 bg-[#15112b]/90 p-4 shadow-[0_16px_64px_rgba(0,0,0,0.16)] backdrop-blur-xl sm:p-6 ${selectedGame ? "h-full" : "h-fit"}`}
+      className="relative flex min-h-0 w-full min-w-0 flex-col gap-5 rounded-xl border-[1.5px] border-[#c5b9ee] bg-[#0b092e]/50 p-4 sm:p-6 lg:min-h-[min(50vw,720px)] lg:px-[min(2.22vw,32px)] lg:py-[min(2.78vw,40px)]"
       onKeyDown={(event) => {
         if (event.key === "Escape" && selectedGame) {
           event.preventDefault();
@@ -174,7 +170,7 @@ function GamesPanel() {
       <h3
         ref={headingRef}
         tabIndex={-1}
-        className={`w-full shrink-0 text-center text-xl leading-7 font-semibold text-[#eeeaf7] outline-none ${selectedGame ? "px-8" : ""}`}
+        className={`w-full shrink-0 text-center text-xl leading-7 font-semibold text-[#eeeaf7] drop-shadow-[0_0_5px_#5185cc] outline-none lg:text-[28px] ${selectedGame ? "px-8" : ""}`}
       >
         {selectedGame?.title ?? "Games List"}
       </h3>
@@ -201,8 +197,9 @@ function GamesPanel() {
         {selectedGame ? (
           <GameDetail game={selectedGame} />
         ) : (
-          <ul className="flex w-full flex-col gap-3">
-            {homeGames.map((game) => (
+          <ul className="flex w-full flex-col gap-3 lg:gap-5">
+            {games.length === 0 && <li className="p-4 text-center text-[#c5b9ee]">No games published yet.</li>}
+            {games.map((game) => (
               <li key={game.id}>
                 {game.details ? (
                   <button
@@ -227,7 +224,7 @@ function GamesPanel() {
           </ul>
         )}
       </div>
-      {selectedGame?.details && (
+      {selectedGame?.details?.playUrl && (
         <a
           href={selectedGame.details.playUrl}
           target="_blank"
@@ -242,28 +239,28 @@ function GamesPanel() {
   );
 }
 
-export function GamesSection({ artwork }: { artwork: ReactNode }) {
+export function GamesSection({ artwork, games = homeGames }: { artwork: ReactNode; games?: readonly HomeGame[] }) {
   return (
     <section
       id="games"
       aria-labelledby="games-title"
-      className="relative isolate min-h-dvh w-full overflow-hidden bg-[#090817] font-(family-name:--font-home-body) text-[#eeeaf7]"
+      className="relative isolate w-full overflow-hidden bg-[#141237] font-(family-name:--font-home-body) text-[#eeeaf7]"
       data-home-section="games"
     >
       <div
-        className="pointer-events-none absolute inset-0 overflow-hidden opacity-40 select-none [mask-image:linear-gradient(to_bottom,transparent,black_18%,black_70%,transparent)]"
+        className="pointer-events-none absolute inset-0 overflow-hidden select-none [container-type:size]"
         aria-hidden="true"
       >
-        <div className="absolute top-1/2 left-1/2 h-[1024px] w-[1440px] -translate-1/2 scale-[max(calc(100vw/1440px),calc(100dvh/1024px))]">
+        <div className="absolute top-1/2 left-1/2 h-[1024px] w-[1440px] -translate-1/2 scale-[max(calc(100cqw/1440px),calc(100cqh/1024px))]">
           {artwork}
         </div>
       </div>
-      <div className="relative z-10 mx-auto grid min-h-dvh w-full max-w-6xl grid-cols-[minmax(0,1fr)] grid-rows-[auto_auto] gap-6 px-5 py-[clamp(1rem,4dvh,3rem)] sm:px-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:grid-rows-1 lg:items-center lg:gap-[clamp(2rem,6vw,6rem)]">
-        <div className="flex min-w-0 flex-col items-center lg:items-start">
-          <h2 id="games-title" className={homeHeadingClass}>
+      <div className="relative z-10 mx-auto grid w-full max-w-[1440px] grid-cols-[minmax(0,1fr)] gap-6 px-5 py-14 sm:px-8 lg:min-h-[min(71.11vw,1024px)] lg:grid-cols-[.74fr_1fr] lg:items-start lg:gap-[5.5%] lg:pt-[min(7.77vw,112px)] lg:pr-[12.2%] lg:pb-24 lg:pl-[9.38%]">
+        <div className="flex min-w-0 flex-col items-center lg:items-start lg:pt-[min(2.2vw,32px)]">
+          <h2 id="games-title" className={figmaHeadingClass}>
             Games
           </h2>
-          <p className="mt-3 max-w-[420px] text-center text-sm leading-relaxed text-[#b5accb] sm:text-base lg:text-left lg:text-lg">
+          <p className="mt-3 max-w-[438px] text-center text-base leading-tight text-[#c5b9ee] lg:text-left lg:text-[clamp(1.15rem,1.67vw,1.5rem)]">
             Blast off into the cosmos. Compete solo or with friends in the games
             built by our very own community!
           </p>
@@ -273,11 +270,11 @@ export function GamesSection({ artwork }: { artwork: ReactNode }) {
             height={442.089}
             alt=""
             unoptimized
-            className="mt-6 hidden h-[min(36dvh,320px)] w-auto max-w-full lg:block [@media(max-height:600px)]:hidden"
+            className="mt-6 h-auto w-[min(42%,10rem)] max-w-full lg:mt-9 lg:w-[min(26.9vw,387px)]"
           />
         </div>
         <div className="flex min-h-0 w-full min-w-0 items-center">
-          <GamesPanel />
+          <GamesPanel games={games} />
         </div>
       </div>
     </section>

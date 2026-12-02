@@ -24,13 +24,15 @@ export function ContentCard({
           (horizontal ? "h-40 shrink-0 md:w-64" : "aspect-[4/3]")
         }
       >
-        <Image
+        {entry.art && <Image
           src={entry.art}
-          alt=""
+          alt={entry.artAlt ?? ""}
+          unoptimized={entry.art.startsWith("/api/cms/media/")}
           width={120}
           height={120}
-          className="h-24 w-24 object-contain transition-transform group-hover:scale-105"
-        />
+          className={entry.art.startsWith("/api/cms/media/")
+            ? "absolute inset-0 h-full w-full object-cover" : "h-24 w-24 object-contain transition-transform group-hover:scale-105"}
+        />}
       </div>
       <div className="min-w-0 p-6">
         <h3 className="font-(family-name:--font-landing) text-xl font-semibold">

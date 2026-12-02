@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { siteConfig } from "@/lib/site-config";
-import { contactEmail } from "@/content/public-content";
-export function Footer() {
+import type { SiteSettings } from "@/features/cms/site-settings";
+export function Footer({ settings }: { settings: SiteSettings }) {
   return (
     <footer className="relative overflow-hidden border-t border-white/10 bg-[#0d0b20]">
       <div
@@ -36,10 +35,10 @@ export function Footer() {
             NAVIGATION
           </p>
           <div className="flex flex-wrap gap-5">
-            {["About", "Events", "Blogs", "Games"].map((label) => (
+            {settings.footerLinks.map(({ label, href }) => (
               <Link
-                key={label}
-                href={label === "Games" ? "/#games" : "/" + label.toLowerCase()}
+                key={href}
+                href={href}
                 className="py-2 text-sm hover:text-[#b6a1dc]"
               >
                 {label}
@@ -53,12 +52,12 @@ export function Footer() {
           </p>
           <a
             className="inline-flex min-h-11 max-w-full items-center rounded-full border border-white/15 px-4 text-sm break-all"
-            href={"mailto:" + contactEmail}
+            href={"mailto:" + settings.contactEmail}
           >
-            {contactEmail}
+            {settings.contactEmail}
           </a>
           <div className="mt-4 flex flex-wrap gap-4">
-            {siteConfig.socialLinks.map((s) => (
+            {settings.socials.map((s) => (
               <a
                 key={s.platform}
                 href={s.href}
