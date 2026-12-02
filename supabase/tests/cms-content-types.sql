@@ -26,15 +26,24 @@ from (values
   ('blogs', '{"category":"past-event","body":"Event recap"}'),
   ('blogs', '{"category":"initiative","body":"An initiative"}'),
   ('board', '{"role":"Community Lead","bio":"Public bio"}'),
+  ('board', '{"role":"Deputy Lead","bio":"Public bio","boardGroup":"deputies"}'),
   ('partners', '{"kind":"partner","description":"Partner description","websiteUrl":"https://partner.example.org/"}'),
   ('partners', '{"kind":"sponsor","description":"Sponsor description"}'),
   ('zines', '{"issueLabel":"Issue 1","releaseDate":"2026-12-12","description":"Zine description","download":{"versionId":"31000000-0000-4000-8000-000000000002"}}'),
   ('haribots', '{"description":"A Haribot profile"}'),
   ('faq', '{"answer":"A reviewed answer"}'),
-  ('games', '{"description":"A directory listing","instructions":"Use the arrow keys","outboundUrl":"https://studio.itch.io/game"}')
+  ('games', '{"description":"A directory listing","instructions":"Use the arrow keys","outboundUrl":"https://studio.itch.io/game"}'),
+  ('games', '{"description":"Fly","instructions":"Tap","creator":"Fixture developer","outboundUrl":"https://flappy-haribon.vercel.app/"}'),
+  ('games', '{"description":"Match","instructions":"Turn a card","outboundUrl":"https://thunderbot99.github.io/GDGoC-Matching/"}'),
+  ('settings', '{"cmsCollections":["events","projects"]}'),
+  ('settings', '{"cmsCollections":[]}')
 ) fixtures(area, fields);
 
 select pg_temp.invalid_fields('board', '{"accountId":"31000000-0000-4000-8000-000000000001"}', 'accountId');
+select pg_temp.invalid_fields('board', '{"boardGroup":"retired"}', 'boardGroup');
+select pg_temp.invalid_fields('settings', '{"cmsCollections":["events","events"]}', 'cmsCollections');
+select pg_temp.invalid_fields('settings', '{"cmsCollections":["zines"]}', 'cmsCollections');
+select pg_temp.invalid_fields('games', '{"outboundUrl":"https://thunderbot99.github.io/other/"}', 'outboundUrl');
 select pg_temp.invalid_fields('blogs', '{"category":"arbitrary"}', 'category');
 select pg_temp.invalid_fields('blogs', '{"sortOrder":0.5}', 'sortOrder');
 select pg_temp.invalid_fields('blogs', '{"tags":[1]}', 'tags');

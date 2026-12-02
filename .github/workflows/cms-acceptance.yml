@@ -1,0 +1,33 @@
+name: CMS acceptance
+
+on:
+  push:
+    branches: [integrate/figma-cms]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.109.0
+      - name: Check local acceptance services
+        run: |
+          docker info --format '{{.ServerVersion}}'
+          psql --version
+          google-chrome --version
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm cms:acceptance

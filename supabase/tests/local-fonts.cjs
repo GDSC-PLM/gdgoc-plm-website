@@ -9,6 +9,8 @@ for (const [name, options] of [
   ["Geist", {}],
   ["Geist_Mono", {}],
   ["Google_Sans_Flex", { axes: ["opsz"], display: "swap" }],
+  ["Plus_Jakarta_Sans", { display: "swap" }],
+  ["Space_Grotesk", { display: "swap" }],
 ]) {
   const font = validateGoogleFontFunctionCall(name, { subsets: ["latin"], ...options });
   const axes = getFontAxes(font.fontFamily, font.weights, font.styles, font.selectedVariableAxes);

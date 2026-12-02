@@ -32,8 +32,8 @@ const get = (path, init) => fetch(site + path, {
   headers: { "user-agent": "Googlebot" }, redirect: "manual", signal: AbortSignal.timeout(15_000), ...init,
 });
 
-async function create(area, title, suffix, fields) {
-  const id = await rpc("cms_create_content", { p_area: area, p_title: title, p_slug: unique + suffix, p_fields: fields });
+async function create(area, title, suffix, fields, account = admin) {
+  const id = await rpc("cms_create_content", { p_area: area, p_title: title, p_slug: unique + suffix, p_fields: fields }, account);
   created.push(id);
   return state(id);
 }
@@ -85,32 +85,26 @@ try {
   assert.equal(sql("select count(*) from cms_private.jobs where status='ready' and due_at <= now()+interval '2 minutes' or status='executed' and refreshed_at is null"), "0",
     "Stop the polling worker and use a fixture stack without due jobs or pending cache refreshes.");
   const mobile = await browserPage(null, 393);
-  let confirmed = 4;
-  let writes = 0;
-  await mobile.route("**/api/hype**", async route => {
-    if (route.request().method() === "POST") {
-      const { through } = route.request().postDataJSON();
-      assert.equal(through, 1);
-      confirmed++;
-      writes++;
-    }
-    await route.fulfill({ json: { count: confirmed, acknowledgedThrough: writes ? 1 : 0 } });
-  });
   await mobile.goto(site);
-  await mobile.getByRole("heading", { name: /Something.*Stellar is cooking/ }).waitFor();
-  await mobile.locator("[data-count-incoming]").filter({ hasText: /^4$/ }).waitFor();
-  await Promise.all([
-    mobile.waitForResponse(response => response.url().endsWith("/api/hype") && response.request().method() === "POST"),
-    mobile.getByRole("button", { name: "Add a spark" }).click(),
-  ]);
-  assert.equal(writes, 1);
-  await mobile.locator("[data-count-incoming]").filter({ hasText: /^5$/ }).waitFor();
+  await mobile.getByRole("heading", { name: "GDGoC PLM", exact: true }).waitFor();
+  await mobile.locator("#zine").getByText("Coming soon", { exact: false }).waitFor();
+  await mobile.getByRole("link", { name: "View the Zine", exact: true }).click();
+  await mobile.getByRole("heading", { name: "We are still drafting this in the twilight" }).waitFor();
+  assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  assert.match(await (await get("/events")).text(), /InnOlympics 2026/);
 
   admin = await fixture("admin");
   await accept(admin, true);
   cleanupOfficer = await fixture("admin");
   await accept(cleanupOfficer, true);
   const officer = await browserPage(admin, 1280);
+  const settings = await create("settings", "Site settings", "-settings", { cmsCollections: ["events"] });
+  await publish(settings);
+  assert(!((await (await get("/events")).text()).includes("InnOlympics 2026")));
+  assert.match(await (await get("/")).text(), /Flappy Haribot/);
+  const cutover = ["events", "projects", "blogs", "team", "partners", "games"];
+  await save(await state(settings.id), "Site settings", "-settings", { cmsCollections: cutover });
+  await publish(await state(settings.id));
   const contributor = await fixture("contributor");
   await rpc("cms_manage_access", { operation: "invite", target: contributor.email, grant_areas: ["events"] });
   await accept(contributor, true);
@@ -134,14 +128,14 @@ try {
     [await create("blogs", "Approved project", "-project", { category: "project", body: "Project details." }), "projects", "-project", "Approved project"],
     [await create("blogs", "Approved recap", "-recap", { category: "past-event", body: "Recap details." }), "blogs", "-recap", "Approved recap"],
     [await create("blogs", "Approved initiative", "-initiative", { category: "initiative", body: "Initiative details." }), "blogs", "-initiative", "Approved initiative"],
-    [await create("board", "Approved officer", "-officer", { role: "Lead", bio: "Officer bio." }), "team", "-officer", "Approved officer"],
+    [await create("board", "Approved officer", "-officer", { role: "Lead", bio: "Officer bio.", boardGroup: "deputies" }), "team", "-officer", "Approved officer"],
     [await create("partners", "Approved sponsor", "-sponsor", { kind: "sponsor", description: "Sponsor details." }), "partners", "-sponsor", "Approved sponsor"],
     [await create("zines", "Approved zine", "-zine", { issueLabel: "Issue 1", releaseDate: "2026-10-01", description: "Zine details.",
       download: { versionId: download.version_id } }), "zines", "-zine", "Approved zine"],
     [await create("haribots", "Approved Haribot", "-haribot", { description: "Character details." }), "haribots", "-haribot", "Approved Haribot"],
     [await create("faq", "Approved question?", "-faq", { answer: "Approved answer." }), "faq", "-faq", "Approved question?"],
     [await create("games", "Approved game", "-game", { description: "Game overview.", instructions: "Follow the game instructions.",
-      outboundUrl: "https://gd.games/example" }), "games", "-game", "Approved game"],
+      creator: "Fixture developer", outboundUrl: "https://flappy-haribon.vercel.app/" }), "games", "-game", "Approved game"],
   ];
 
   for (const [item, collection, suffix, title] of all) {
@@ -173,6 +167,17 @@ try {
   assert(eventCard);
   assert(!("fields" in eventCard || "saved_by" in eventCard || "revision_id" in eventCard));
   assert.match((await get(asset(download))).headers.get("content-disposition") ?? "", /attachment/);
+  await mobile.goto(site + "/");
+  await mobile.locator("#zine").getByText("Now available", { exact: false }).waitFor();
+  await mobile.getByRole("link", { name: "View the Zine", exact: true }).click();
+  await mobile.getByRole("link", { name: "Approved zine", exact: true }).click();
+  assert.equal(await mobile.getByRole("link", { name: "Download PDF", exact: true }).getAttribute("href"), asset(download));
+  assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  const zine = all.find(([, collection]) => collection === "zines")[0];
+  await publish(await state(zine.id), "unpublish");
+  await mobile.goto(site + "/zines");
+  await mobile.getByRole("heading", { name: "We are still drafting this in the twilight" }).waitFor();
+  assert.equal((await get(asset(download))).status, 404);
   const originalBytes = Buffer.from(await (await get(asset(cover))).arrayBuffer());
   assert.equal((await get(asset(replacement))).status, 404);
   await save(await state(event.id), "Renamed public event", "-new", {
@@ -196,8 +201,8 @@ try {
 
   for (let index = 0; index < 13; index++) {
     const item = await create("faq", "Page fixture " + index, "-page-" + index,
-      { answer: "Page test.", featured: true, sortOrder: index });
-    await publish(item);
+      { answer: "Page test.", featured: true, sortOrder: index }, cleanupOfficer);
+    await publish(item, "publish", cleanupOfficer);
   }
   await mobile.goto(site + "/faq");
   await mobile.keyboard.press("Tab");
@@ -210,7 +215,9 @@ try {
   const blogPage = await (await get("/blogs?filter=initiative")).text();
   assert(blogPage.includes("Approved initiative") && !blogPage.includes("Approved recap"));
 
-  await officer.goto(site + "/admin/content/settings/new");
+  await officer.goto(site + "/admin/content/settings/" + settings.id);
+  const sectionSwitches = officer.getByRole("group", { name: "Sections using published content" });
+  assert.equal(await sectionSwitches.getByRole("checkbox", { checked: true }).count(), 6);
   await officer.getByLabel("Homepage headline, first line").fill("Preview-only headline");
   await officer.getByLabel("Navigation rows").fill("Calendar | /events | show\nStories | /blogs | hide\nThe Board | /team | show");
   await officer.getByLabel("Footer link rows").fill("Local questions | /faq");
@@ -221,7 +228,7 @@ try {
   await officer.getByRole("button", { name: "Save draft" }).click();
   await officer.getByRole("status").filter({ hasText: "Draft saved." }).waitFor();
   const settingsId = new URL(officer.url()).pathname.split("/").at(-1);
-  created.push(settingsId);
+  assert.equal(settingsId, settings.id);
   assert(!(await (await get("/")).text()).includes("Preview-only headline"));
   const preview = officer.getByRole("link", { name: "Preview saved draft" });
   let privateCounterRequests = 0;
@@ -273,10 +280,12 @@ try {
   assert.equal((await get(oldPath)).status, 404);
   assert.equal((await get(asset(replacement))).status, 404);
   assert(!(await (await get("/")).text()).includes("Renamed public event"));
+  const emptyEvents = await (await get("/events")).text();
+  assert(!emptyEvents.includes("InnOlympics 2026") && !emptyEvents.includes("Renamed public event"));
   assert(!(await (await get("/sitemap.xml")).text()).includes(newPath));
   await publish(await state(all.at(-1)[0].id), "archive");
   assert.equal((await get("/games/" + unique + "-game")).status, 404);
-  console.log("Passed baseline sparks, every public template and private preview, metadata, pagination, navigation, settings, media and scheduled cache refresh.");
+  console.log("Passed mobile Zine publication and empty states, per-section cutover, private previews, metadata, pagination, navigation, settings, media and scheduled cache refresh.");
 } finally {
   try {
     for (const id of created.reverse()) {

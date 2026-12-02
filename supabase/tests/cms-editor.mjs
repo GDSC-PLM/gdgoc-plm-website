@@ -19,6 +19,7 @@ const browser = await chromium.launch({
 
 let admin;
 let id;
+let settingsId;
 const rpc = async (client, name, args) => checked(await client.rpc(name, args), name);
 const record = async () => (await rpc(admin.client, "cms_get_content", { p_content_id: id }))[0];
 
@@ -58,6 +59,15 @@ async function projection() {
 try {
   admin = await fixture("admin");
   await accept(admin, true);
+  settingsId = await rpc(admin.client, "cms_create_content", {
+    p_area: "settings", p_title: "Event fixture settings", p_slug: "site-settings",
+    p_fields: { cmsCollections: ["events"] },
+  });
+  const [settings] = await rpc(admin.client, "cms_get_content", { p_content_id: settingsId });
+  await rpc(admin.client, "cms_apply_publication", {
+    p_operation_id: randomUUID(), p_content_id: settingsId, p_action: "publish",
+    p_revision_id: settings.draft_revision_id, p_expected_published_id: null,
+  });
   const contributor = await fixture("contributor");
   await rpc(admin.client, "cms_manage_access", { operation: "invite", target: contributor.email, grant_areas: ["events"] });
   await accept(contributor, true);
@@ -198,11 +208,11 @@ try {
 } finally {
   await browser.close();
   try {
-    if (admin && id) {
-      const current = await record();
+    for (const fixtureId of [id, settingsId].filter(Boolean)) {
+      const [current] = await rpc(admin.client, "cms_get_content", { p_content_id: fixtureId });
       if (current && !current.archived_at) {
         await rpc(admin.client, "cms_apply_publication", {
-          p_operation_id: randomUUID(), p_content_id: id, p_action: "archive",
+          p_operation_id: randomUUID(), p_content_id: fixtureId, p_action: "archive",
           p_revision_id: current.draft_revision_id, p_expected_published_id: current.published_revision_id,
         });
       }

@@ -10,7 +10,7 @@ const request = (path, options) => fetch(app + path, {
 });
 
 if (mode === "unavailable") {
-  for (const path of ["/events", "/events/missing"]) {
+  for (const path of ["/events", "/zines"]) {
     const response = await request(path, { headers: { "user-agent": "Googlebot" } });
     const html = await response.text();
     assert.match(html, /Content temporarily unavailable/);
@@ -18,7 +18,7 @@ if (mode === "unavailable") {
   }
   const home = await request("/");
   assert.equal(home.status, 200);
-  assert.match(await home.text(), /Stellar is cooking/);
+  assert.match(await home.text(), /GDGoC PLM/);
   assert.equal((await request("/api/hype")).status, 503);
   console.log("Missing backend renders content unavailable and noindex while the baseline homepage stays usable.");
 } else if (mode === "configured") {
@@ -35,9 +35,11 @@ if (mode === "unavailable") {
     assert.equal(response.status, 200, path);
     if (response.headers.get("content-type")?.match(/text|json|xml/)) clean(await response.text());
   }
-  const empty = await request("/events", { headers: { "user-agent": "Googlebot" } });
+  const sample = await request("/events", { headers: { "user-agent": "Googlebot" } });
+  assert.match(await sample.text(), /InnOlympics 2026/);
+  const empty = await request("/zines", { headers: { "user-agent": "Googlebot" } });
   const html = await empty.text();
-  assert.match(html, /No entries have been published here yet/);
+  assert.match(html, /We are still drafting this in the twilight/);
   assert.match(html, /<meta name="robots" content="noindex/);
   assert.equal((await request("/not-a-real-route")).status, 404);
   assert.match((await request("/admin")).headers.get("location") ?? "", /\/admin\/login/);
