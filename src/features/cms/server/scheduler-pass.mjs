@@ -1,3 +1,5 @@
+import { setTimeout as delay } from "node:timers/promises";
+
 /** Run one bounded pass. A cache acknowledgment requires a second HTTP request to observe invalidation.
  * @param {{api: string, secret: string, origin: string, refreshToken: string}} config
  * @returns {Promise<void>}
@@ -14,16 +16,30 @@ export async function runSchedulerPass({ api, secret, origin, refreshToken }) {
     return body ? JSON.parse(body) : null;
   }
 
-  /** @param {"POST" | "GET"} method */
-  async function cacheGeneration(method) {
+  /** @param {"POST" | "GET"} method @param {AbortSignal} signal */
+  async function cacheGeneration(method, signal) {
     const response = await fetch(origin + "/api/cms/scheduler/refresh", {
       method, headers: { Authorization: "Bearer " + refreshToken }, redirect: "error",
-      cache: "no-store", signal: AbortSignal.timeout(10_000),
+      cache: "no-store", signal,
     });
     if (!response.ok) throw new Error("Cache refresh returned HTTP " + response.status);
     const { generation } = await response.json();
     if (typeof generation !== "string" || !generation) throw new Error("Invalid cache generation.");
     return generation;
+  }
+
+  async function confirmRefresh() {
+    const signal = AbortSignal.timeout(10_000);
+    // A cold generation can finish writing in the same millisecond that its tag expires.
+    // Reapply invalidation once after that write has settled and require a changed value from GET.
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const before = await cacheGeneration("POST", signal);
+      for (const pause of [0, 100, 400]) {
+        if (pause) await delay(pause, undefined, { signal });
+        if (await cacheGeneration("GET", signal) !== before) return;
+      }
+    }
+    throw new Error("Cache refresh is still pending.");
   }
 
   try {
@@ -37,8 +53,7 @@ export async function runSchedulerPass({ api, secret, origin, refreshToken }) {
     try {
       const jobs = await rpc("cms_pending_refresh");
       if (jobs.length) {
-        const before = await cacheGeneration("POST");
-        if (await cacheGeneration("GET") === before) throw new Error("Cache refresh is still pending.");
+        await confirmRefresh();
         await rpc("cms_ack_refresh", { p_jobs: jobs });
         console.log("Refreshed the publication cache for", jobs.length, "job(s).");
       }
