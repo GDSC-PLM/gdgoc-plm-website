@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { editorBadge, editorButton, editorHeading, editorInput, editorLink, editorNotice, editorPanel, editorPrimary, editorSubheading } from "@/features/cms/editor-style";
 
 import { cmsAreaLabels, requireCmsAccess } from "@/features/cms/server/access";
 import { cmsAreas } from "@/features/cms/server/schema";
@@ -20,67 +21,69 @@ export default async function AdminAccess({ searchParams }: PageProps<"/admin/ac
   });
 
   return (
-    <>
-      <Link className="underline" href="/admin">CMS dashboard</Link>
-      <h1 className="text-3xl font-bold">Administrator access</h1>
-      {notice && <p role="status">{notice}</p>}
-      <form action={manageCmsAccess} className="grid gap-4 rounded-lg border p-4">
-        <h2 className="font-semibold">Invite an administrator or change permissions</h2>
+    <div className="space-y-6">
+      <Link className={editorLink} href="/admin">CMS dashboard</Link>
+      <h1 className={editorHeading}>Administrator access</h1>
+      {notice && <p role="status" className={editorNotice}>{notice}</p>}
+      <div className="grid items-start gap-6 lg:grid-cols-[1.2fr_1fr]">
+      <form action={manageCmsAccess} className={editorPanel + " grid gap-5"}>
+        <h2 className={editorSubheading}>Invite an administrator or change permissions</h2>
         <label className="grid gap-1">
           Google email address
-          <input className="rounded border p-2" name="email" type="email" required maxLength={254} />
+          <input className={editorInput} name="email" type="email" required maxLength={254} />
         </label>
         <label className="grid gap-1">
           Role
-          <select className="rounded border p-2" name="role">
+          <select className={editorInput} name="role">
             <option value="contributor">Contributor</option>
             <option value="full">Full administrator</option>
           </select>
         </label>
-        <fieldset className="grid gap-1">
-          <legend>Editing areas for contributors</legend>
+        <fieldset className="grid min-w-0 gap-x-3 gap-y-1 sm:grid-cols-2">
+          <legend className="mb-2 text-sm font-semibold">Editing areas for contributors</legend>
           {cmsAreas.filter((area) => area !== "settings").map((area) => (
-            <label className="flex items-center gap-2" key={area}>
-              <input type="checkbox" name="areas" value={area} />{cmsAreaLabels[area]}
+            <label className="flex min-h-11 items-center gap-2 text-sm" key={area}>
+              <input className="size-4 shrink-0 accent-primary" type="checkbox" name="areas" value={area} />{cmsAreaLabels[area]}
             </label>
           ))}
         </fieldset>
         <label className="grid gap-1">
           Invitation expires in days
-          <input className="rounded border p-2" name="days" type="number" required min={1} max={30} defaultValue={7} />
+          <input className={editorInput} name="days" type="number" required min={1} max={30} defaultValue={7} />
         </label>
         <div className="flex flex-wrap gap-2">
-          <button name="operation" value="invite" className="rounded-md bg-primary px-4 py-2 text-primary-foreground">
+          <button name="operation" value="invite" className={editorPrimary}>
             Save invitation
           </button>
-          <button name="operation" value="update_permissions" className="rounded-md border px-4 py-2">
+          <button name="operation" value="update_permissions" className={editorButton}>
             Update active account permissions
           </button>
         </div>
       </form>
 
-      <section className="space-y-3">
-        <h2 className="font-semibold">Invitations and accounts</h2>
-        {error && <p role="status">Access records are temporarily unavailable.</p>}
-        <ul className="space-y-3">
+      <section className={editorPanel + " space-y-4"}>
+        <h2 className={editorSubheading}>Invitations and accounts</h2>
+        {error && <p role="status" className={editorNotice}>Access records are temporarily unavailable.</p>}
+        {data?.length === 0 && <p className="text-sm text-[#c9bddc]">No invitations or accounts to display.</p>}
+        <ul className="divide-y divide-border">
           {data?.map((row) => {
             const pending = row.pending;
             const active = row.accepted_at && !row.revoked_at;
             return (
-              <li className="space-y-1 rounded-lg border p-4" key={row.email}>
+              <li className="space-y-2 py-4 first:pt-0 last:pb-0" key={row.email}>
                 <p className="break-all font-semibold">{row.email}</p>
-                <p>{row.full_admin ? "Full administrator" : row.areas.map((area) => cmsAreaLabels[area]).join(", ")}</p>
-                <p>
+                <p className="text-sm text-[#c9bddc]">{row.full_admin ? "Full administrator" : row.areas.map((area) => cmsAreaLabels[area]).join(", ")}</p>
+                <p className={editorBadge}>
                   {active ? "Active" : row.revoked_at ? "Revoked" : pending
                     ? "Pending until " + displayTime.format(new Date(row.expires_at)) + " Manila time"
                     : "Expired or cancelled"}
                 </p>
                 {(pending || active) && (
                   <details>
-                    <summary className="cursor-pointer underline">{active ? "Revoke access" : "Cancel invitation"}</summary>
+                    <summary className="cursor-pointer py-1 text-sm font-semibold text-destructive underline underline-offset-4">{active ? "Revoke access" : "Cancel invitation"}</summary>
                     <form className="mt-2" action={manageCmsAccess}>
                       <input type="hidden" name="email" value={row.email} />
-                      <button className="rounded border px-3 py-1" name="operation" value={active ? "revoke" : "cancel_invitation"}>
+                      <button className={editorButton} name="operation" value={active ? "revoke" : "cancel_invitation"}>
                         {active ? "Confirm revocation" : "Confirm cancellation"}
                       </button>
                     </form>
@@ -91,6 +94,7 @@ export default async function AdminAccess({ searchParams }: PageProps<"/admin/ac
           })}
         </ul>
       </section>
-    </>
+      </div>
+    </div>
   );
 }

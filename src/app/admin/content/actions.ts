@@ -18,7 +18,7 @@ function failure(error: unknown): Result {
     endsAt: "Enter a valid date and time with an offset. It must be at or after the start.",
     releaseDate: "Enter a valid calendar date.",
     registrationUrl: "Enter an approved Google Forms or Luma HTTPS link.",
-    outboundUrl: "Enter an approved game URL from itch.io, GDevelop or Newgrounds.",
+    outboundUrl: "Enter an itch.io, GDevelop or Newgrounds game URL, or the official Flappy Haribot or Matching Game link.",
     cover: "Choose an available image and add alt text when the image conveys information.",
     download: "Choose an available Zine PDF.",
   };

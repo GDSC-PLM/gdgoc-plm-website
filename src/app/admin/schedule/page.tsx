@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isCmsId } from "@/features/cms/editor-fields";
-import { editorInput, editorLink } from "@/features/cms/editor-style";
+import { editorBadge, editorHeading, editorInput, editorLink, editorNotice, editorPanel, editorSubheading } from "@/features/cms/editor-style";
 import { QueueForm, ScheduleForm } from "@/features/cms/schedule-form";
 import { requireCmsAccess } from "@/features/cms/server/access";
 import { getCmsContent, getCmsRevision } from "@/features/cms/server/content";
@@ -24,8 +24,8 @@ async function NewSchedule({ id }: { id: string }) {
   const live = item.published_revision_id && await getCmsRevision(id, item.published_revision_id);
   if (!draft) notFound();
   const path = "/admin/content/" + item.area + "/" + id;
-  return <section className="max-w-2xl space-y-4 rounded-lg border p-4 sm:p-6">
-    <h2 className="break-words text-xl font-semibold">{draft.title || "Untitled draft"}</h2>
+  return <section className={editorPanel + " max-w-2xl space-y-5"}>
+    <h2 className={editorSubheading + " break-words"}>{draft.title || "Untitled draft"}</h2>
     <div className="flex flex-wrap gap-x-5 gap-y-2">
       <Link className={editorLink} href={path + "/preview?revision=" + draft.id}>Review saved revision {draft.version}</Link>
       {live && live.id !== draft.id && <Link className={editorLink} href={path + "/preview?revision=" + live.id}>Review live revision {live.version}</Link>}
@@ -48,24 +48,24 @@ export default async function SchedulePage({ searchParams }: PageProps<"/admin/s
   if (officers?.error) throw new Error("Could not load active administrators.");
   const admins = officers?.data.filter(row => row.full_admin && row.accepted_at && !row.revoked_at) ?? [];
   const result = typeof query.result === "string" && Object.hasOwn(results, query.result) && results[query.result];
-  return <div className="mx-auto max-w-4xl space-y-6">
+  return <div className="space-y-6">
     <Link className={editorLink} href="/admin">Dashboard</Link>
-    <h1 className="text-3xl font-semibold tracking-tight">Scheduled publications</h1>
-    {result && <p role="status" className="rounded-md bg-muted px-4 py-3 text-sm">{result}</p>}
+    <h1 className={editorHeading}>Scheduled publications</h1>
+    {result && <p role="status" className={editorNotice}>{result}</p>}
     {typeof query.content === "string" && <NewSchedule id={query.content} />}
-    <section className="space-y-3">
-      <div className="flex items-baseline justify-between gap-3 border-b pb-3">
-        <h2 className="text-xl font-semibold">{closed ? "Finished jobs" : "Pending jobs"}</h2>
+    <section className={editorPanel + " space-y-5"}>
+      <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-border pb-4">
+        <h2 className={editorSubheading}>{closed ? "Finished jobs" : "Pending jobs"}</h2>
         <Link className={editorLink} href={closed ? "/admin/schedule" : "/admin/schedule?closed=1"}>
           {closed ? "View pending jobs" : "View finished jobs"}
         </Link>
       </div>
       {jobs.length === 0 && <p className="text-sm">{closed ? "No finished jobs on this page." : "No pending jobs on this page. Open a saved item to schedule publication."}</p>}
-      <ul className="divide-y">
+      <ul className="divide-y divide-border">
         {jobs.map(job => <li key={job.id} className="space-y-3 py-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h3 className="min-w-0 break-words font-semibold">{job.action === "publish" ? "Publish" : "Unpublish"} · {job.title}</h3>
-            <span className="text-sm font-medium">{states[job.status]}</span>
+            <span className={editorBadge}>{states[job.status]}</span>
           </div>
           <p className="break-words text-sm">
             <time dateTime={job.due_at}>{job.local_minute.slice(0,16).replace("T", " ")} {job.zone}</time>

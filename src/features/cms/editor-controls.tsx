@@ -3,9 +3,10 @@
 import Image from "next/image";
 import { useRef, useState, type ReactNode } from "react";
 
-import { fieldLabel, type EditorArea } from "./editor-fields";
-import { editorButton, editorInput } from "./editor-style";
+import { fieldLabel, sampleCollections, type EditorArea } from "./editor-fields";
+import { editorButton, editorInput, editorPrimary } from "./editor-style";
 import type { CmsFieldRule, CmsMediaChoice } from "./server/schema";
+import { uploadCmsFile } from "./upload-media";
 
 export function EditorLabel({ id, name, hint, error }: {
   id: string; name: string; hint?: string; error?: string;
@@ -66,6 +67,32 @@ export function EditorField({ name, rule, value, error, change }: EditorFieldPro
     });
   }
 
+  if (name === "cmsCollections" && rule.type === "labels") {
+    const selected = new Set(value.split(",").map(key => key.trim()).filter(Boolean));
+    return (
+      <fieldset className="min-w-0 rounded-2xl border border-primary/35 bg-primary/5 p-4" aria-describedby={id + "-help"}>
+        <legend className="px-1 text-sm font-semibold">{fieldLabel(name)}</legend>
+        <p id={id + "-help"} className={error ? "text-sm text-destructive" : "text-sm leading-relaxed text-[#c9bddc]"}>
+          {error || "Publish these settings to replace the samples in each selected section. A section with no published entries will be empty."}
+        </p>
+        <div className="mt-3 grid gap-x-4 sm:grid-cols-2">
+          {sampleCollections.map((key, index) => (
+            <label key={key} className="flex min-h-11 items-center gap-3 text-sm">
+              <input id={index === 0 ? id : id + "-" + key} type="checkbox" checked={selected.has(key)}
+                className="size-4 accent-primary" aria-invalid={error ? true : undefined}
+                onChange={event => {
+                  if (event.target.checked) selected.add(key);
+                  else selected.delete(key);
+                  change(sampleCollections.filter(collection => selected.has(collection)).join(", "));
+                }} />
+              {fieldLabel(key)}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    );
+  }
+
   if (rule.type === "boolean") {
     return (
       <div className="space-y-1">
@@ -86,7 +113,7 @@ export function EditorField({ name, rule, value, error, change }: EditorFieldPro
         <>
           <div role="group" aria-label={fieldLabel(name) + " formatting"} className="flex flex-wrap gap-2">
             {["Bold", "Italic", "Heading", "List", "Link"].map((command) => (
-              <button key={command} type="button" className={editorButton} onClick={() => format(command)}>{command}</button>
+              <button key={command} type="button" className="min-h-11 rounded-lg border border-border px-3 py-2 text-sm font-semibold text-primary hover:border-primary focus-visible:outline-2 focus-visible:outline-[#fbe29b]" onClick={() => format(command)}>{command}</button>
             ))}
           </div>
           <textarea {...a11y} ref={source} rows={7} className={editorInput + " resize-y"} value={value}
@@ -132,23 +159,14 @@ export function MediaEditorField({ area, name, rule, value, alt, error, choices,
     setFeedback(undefined);
     try {
       const query = new URLSearchParams({ area, ...(replacement ? { mediaId: replacement } : {}) });
-      const response = await fetch("/admin/media?" + query, {
-        method: "POST", body: file, redirect: "manual",
-        headers: { "Content-Type": file.type, "X-File-Name": encodeURIComponent(file.name) },
-      });
-      if (!response.ok) {
-        const data = response.headers.get("content-type")?.includes("application/json") ? await response.json() : null;
-        setFeedback({ text: data?.error ?? "Upload failed. Check your access and try again.", error: true });
-        return;
-      }
-      const media = await response.json() as CmsMediaChoice;
+      const media = await uploadCmsFile(query, file);
       uploaded(media);
       change(media.version_id);
       setFile(undefined);
       if (fileInput.current) fileInput.current.value = "";
       setFeedback({ text: "File uploaded and selected. Save the draft to keep this selection." });
-    } catch {
-      setFeedback({ text: "The upload was interrupted. Try again.", error: true });
+    } catch (error) {
+      setFeedback({ text: error instanceof Error ? error.message : "The upload was interrupted. Try again.", error: true });
     } finally {
       setBusy(false);
       uploadPending(-1);
@@ -178,7 +196,7 @@ export function MediaEditorField({ area, name, rule, value, alt, error, choices,
           </div>
         </div>
       )}
-      <details className="rounded-md border p-3">
+      <details className="rounded-xl border border-dashed border-input bg-background/70 p-4">
         <summary className="cursor-pointer rounded-sm text-sm font-medium focus-visible:outline-2 focus-visible:outline-primary">Upload a file</summary>
         <div className="mt-3 space-y-3">
           <label htmlFor={id + "-file"} className="sr-only">{fieldLabel(name)} upload file</label>
@@ -212,12 +230,12 @@ export function ConfirmEditorAction({ label, description, disabled, confirm, chi
         {children ?? label}
       </button>
       <dialog ref={dialog} aria-label={label}
-        className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-md rounded-lg border bg-background p-5 text-foreground backdrop:bg-black/45">
+        className="fixed inset-0 m-auto w-[calc(100%_-_2rem)] max-w-md rounded-3xl border border-input bg-card p-6 text-foreground backdrop:bg-[#060412]/80">
         <h2 className="text-lg font-semibold">{label}?</h2>
         <p className="mt-2 text-sm leading-relaxed">{description}</p>
         <div className="mt-5 flex flex-wrap gap-2">
           <button type="button" className={editorButton} autoFocus onClick={() => dialog.current?.close()}>Cancel</button>
-          <button type="button" className={editorButton} disabled={disabled} onClick={() => {
+          <button type="button" className={editorPrimary} disabled={disabled} onClick={() => {
             dialog.current?.close();
             confirm();
           }}>Confirm {label.toLowerCase()}</button>

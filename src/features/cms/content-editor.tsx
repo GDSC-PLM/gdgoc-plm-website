@@ -10,7 +10,7 @@ import {
   type EditorArea, type EditorValues, type FieldErrors, type FieldRules,
 } from "./editor-fields";
 import { ConfirmEditorAction, EditorField, EditorLabel, MediaEditorField } from "./editor-controls";
-import { editorButton, editorInput, editorLink, editorPrimary } from "./editor-style";
+import { editorBadge, editorButton, editorHeading, editorInput, editorLink, editorNotice, editorPanel, editorPrimary, editorSubheading } from "./editor-style";
 import type { CmsContent, CmsContentActivity, CmsMediaChoice, CmsPublicationAction, CmsRevisionSummary } from "./server/schema";
 
 type Props = {
@@ -183,16 +183,17 @@ export function ContentEditor({ area, areaLabel, owner, fullAdmin, initial, rule
 
   return (
     <div className="space-y-7" onClickCapture={beforeLink}>
-      <nav aria-label="Content" className="flex flex-wrap gap-4">
+      <nav aria-label="Content" className="flex flex-wrap items-center gap-3">
         <Link href="/admin" className={editorLink}>Dashboard</Link>
+        <span aria-hidden="true" className="text-[#867798]">/</span>
         <Link href={areaUrl} className={editorLink}>{areaLabel}</Link>
       </nav>
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b pb-5">
+      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-6">
         <div className="min-w-0">
-          <h1 className="break-words text-3xl font-semibold tracking-tight">
+          <h1 className={editorHeading + " break-words"}>
             {record ? initial.title || "Untitled draft" : "New draft"}
           </h1>
-          <p className="mt-2 text-sm text-foreground/75">
+          <p className={editorBadge + " mt-3"}>
             {record ? publicationStatus(record) + " · Revision " + draftVersion : areaLabel}
           </p>
         </div>
@@ -201,7 +202,7 @@ export function ContentEditor({ area, areaLabel, owner, fullAdmin, initial, rule
         )}
       </header>
 
-      {notice && !feedback && <p role="status" className="rounded-md border border-primary/35 bg-primary/10 px-4 py-3 text-sm font-medium">{notice}</p>}
+      {notice && !feedback && <p role="status" className={editorNotice}>{notice}</p>}
       {feedback && (
         <p role="alert" tabIndex={-1} ref={errorSummary} className="rounded-md border border-destructive/40 bg-destructive/5 px-4 py-3 text-sm font-medium">
           {feedback.message}
@@ -215,24 +216,24 @@ export function ContentEditor({ area, areaLabel, owner, fullAdmin, initial, rule
         </div>
       )}
 
-      <div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1fr)_17rem]">
+      <div className="grid min-w-0 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,0.45fr)]">
         {locked ? (
-          <section className="space-y-2 border-b pb-5">
+          <section className={editorPanel + " space-y-2"}>
             <h2 className="text-lg font-semibold">Archived content</h2>
             <p className="text-sm">Open the saved preview or review earlier revisions in History.</p>
           </section>
         ) : (
-          <form className="min-w-0 space-y-6" noValidate onSubmit={(event) => {
+          <form className="min-w-0 rounded-3xl border border-border bg-card" noValidate onSubmit={(event) => {
             event.preventDefault();
             if (!busy) run(() => saveEditorDraft(area, record?.id ?? null, expected, values), "saved");
           }}>
-            <div className="sticky top-0 z-10 flex flex-wrap items-center gap-3 border-y bg-background py-3">
+            <div className="sticky top-0 z-10 flex flex-wrap items-center gap-3 rounded-t-3xl border-b border-border bg-[#211a32] px-5 py-3 sm:px-7">
               <button type="submit" disabled={busy} className={editorPrimary}>{pending ? "Working…" : "Save draft"}</button>
               <p aria-live="polite" className="text-sm text-foreground/75">
                 {dirty ? "Unsaved changes" : record ? "All edits saved" : "Save to create this draft"}
               </p>
             </div>
-            <fieldset disabled={busy} className="min-w-0 space-y-5">
+            <fieldset disabled={busy} className="min-w-0 space-y-6 p-5 sm:p-7">
               <legend className="sr-only">Draft fields</legend>
               <div className="space-y-2">
                 <EditorLabel id="editor-title" name={titleLabel(area)} hint="Required to publish." error={feedback?.errors?.title} />
@@ -248,7 +249,7 @@ export function ContentEditor({ area, areaLabel, owner, fullAdmin, initial, rule
                   onChange={(event) => change("slug", event.target.value)} />
               </div>
               {fields.filter((key) => !isSecondary(key)).map(renderField)}
-              {fields.some(isSecondary) && <details className="min-w-0 rounded-md border p-4">
+              {fields.some(isSecondary) && <details className="min-w-0 rounded-2xl border border-border bg-background/70 p-4">
                 <summary className="cursor-pointer rounded-sm font-semibold focus-visible:outline-2 focus-visible:outline-primary">Taxonomy, display and metadata</summary>
                 <div className="mt-4 space-y-5">{fields.filter(isSecondary).map(renderField)}</div>
               </details>}
@@ -258,8 +259,8 @@ export function ContentEditor({ area, areaLabel, owner, fullAdmin, initial, rule
 
         <aside className="min-w-0 space-y-6">
           {!locked && (
-            <section className="space-y-3 rounded-lg border bg-muted/40 p-4">
-              <h2 className="text-base font-semibold">Publication</h2>
+            <section className={editorPanel + " space-y-4"}>
+              <h2 className={editorSubheading}>Publication</h2>
               <p className="text-sm text-foreground/80">
                 {fullAdmin
                   ? dirty || !record ? "Save the draft before publishing, unpublishing, or archiving." : "Review the saved preview before publishing."
@@ -283,9 +284,9 @@ export function ContentEditor({ area, areaLabel, owner, fullAdmin, initial, rule
             </section>
           )}
           {record && (
-            <section className="space-y-3">
-              <h2 className="text-base font-semibold">History</h2>
-              <ol className="divide-y border-y">
+            <section className={editorPanel + " space-y-4"}>
+              <h2 className={editorSubheading}>History</h2>
+              <ol className="divide-y divide-border border-y border-border">
                 {revisions.map((revision) => (
                   <li key={revision.id} className="space-y-1.5 py-3 text-sm">
                     <p className="break-words font-medium">Revision {revision.version} · {revision.title || "Untitled"}</p>
@@ -300,7 +301,7 @@ export function ContentEditor({ area, areaLabel, owner, fullAdmin, initial, rule
                 ))}
               </ol>
               {earlierHistory && <Link href={earlierHistory} className={editorLink}>Earlier history</Link>}
-              <details className="min-w-0 rounded-md border p-3">
+              <details className="min-w-0 rounded-xl border border-border p-3">
                 <summary className="cursor-pointer rounded-sm text-sm font-semibold focus-visible:outline-2 focus-visible:outline-primary">Activity log</summary>
                 <ul className="mt-3 space-y-2">
                   {activity.map((entry) => (
