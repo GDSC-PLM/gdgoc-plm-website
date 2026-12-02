@@ -154,8 +154,22 @@ async function verify() {
   assert.equal((await state(first.id)).published_revision_id, updated);
   assert.equal((await publicFile(old)).status, 404);
 
-  const pdf = await samplePdf();
-  const pdfUpload = await upload(admin, "zines", "application/pdf", pdf);
+  // Valid PDF whitespace before its final EOF marker exercises a transfer beyond Vercel's default body limit.
+  const smallPdf = await samplePdf();
+  const end = smallPdf.lastIndexOf("%%EOF");
+  assert(end > 0);
+  const pdf = Buffer.concat([smallPdf.subarray(0, end), Buffer.alloc(5 * 1024 * 1024, 0x20), smallPdf.subarray(end)]);
+  const uploadHeaders = { origin: site, "content-type": "application/pdf", "x-file-name": "test-fixture.pdf" };
+  const start = await app("/admin/media?area=zines&phase=start", admin, { method: "POST", headers: uploadHeaders });
+  assert.equal(start.status, 201);
+  const { signedUrl, uploadId } = await start.json();
+  assert.equal(new URL(signedUrl).origin, api);
+  const transfer = await fetch(signedUrl, { method: "PUT", body: pdf, headers: { "Content-Type": "application/pdf" } });
+  assert.equal(transfer.ok, true);
+  assert.equal((await publicFile({ version_id: uploadId })).status, 404);
+  const pdfUpload = await app("/admin/media?area=zines&phase=complete&uploadId=" + uploadId, admin, {
+    method: "POST", headers: uploadHeaders,
+  });
   assert.equal(pdfUpload.status, 201);
   const zine = await pdfUpload.json();
   assert.equal((await privateFile(zine, contributor)).status, 404);

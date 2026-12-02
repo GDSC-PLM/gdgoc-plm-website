@@ -5,15 +5,16 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 import { requireCmsAccess } from "@/features/cms/server/access";
-import { cmsOrigin, cmsRequestClient, cmsSupabaseConfig } from "@/features/cms/server/client";
+import { cmsRequestClient, cmsSupabaseConfig } from "@/features/cms/server/client";
 import { cmsAreas, type AccessChange, type CmsDatabase } from "@/features/cms/server/schema";
 
 export async function startGoogleSignIn() {
-  if ((await headers()).get("origin") !== cmsOrigin) redirect(cmsOrigin + "/admin/login");
   const config = cmsSupabaseConfig();
+  if (!config) redirect("/admin/login?status=unavailable");
+  if ((await headers()).get("origin") !== config.origin) redirect("/admin/login");
   const secret = process.env.CMS_SUPABASE_SECRET_KEY;
   const client = await cmsRequestClient(true);
-  if (!config || !secret || !client) redirect("/admin/login?status=unavailable");
+  if (!secret || !client) redirect("/admin/login?status=unavailable");
 
   const limiter = createClient<CmsDatabase>(config.url, secret, {
     auth: { persistSession: false, autoRefreshToken: false },
@@ -25,7 +26,7 @@ export async function startGoogleSignIn() {
 
   const { data, error } = await client.auth.signInWithOAuth({
     provider: "google",
-    options: { redirectTo: cmsOrigin + "/admin/auth/callback" },
+    options: { redirectTo: config.origin + "/admin/auth/callback" },
   });
   if (error || !data.url) redirect("/admin/login?status=unavailable");
   redirect(data.url);

@@ -5,14 +5,30 @@ import { cookies } from "next/headers";
 import { loopbackHttp } from "@/lib/local-http.mjs";
 import type { CmsDatabase } from "./schema";
 
-export const cmsOrigin = "http://127.0.0.1:3000";
 export const cmsCookieName = "gdgoc-cms-auth";
 
+function configuredOrigin(value: string | undefined): string | null {
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    if (url.username || url.password || url.pathname !== "/" || url.search || url.hash) return null;
+    return url.protocol === "https:" || loopbackHttp(url.origin) ? url.origin : null;
+  } catch {
+    return null;
+  }
+}
+
+export function cmsAppOrigin(): string | null {
+  const localDefault = process.env.VERCEL_ENV ? undefined : "http://127.0.0.1:3000";
+  return configuredOrigin(process.env.CMS_APP_ORIGIN ?? localDefault);
+}
+
 export function cmsSupabaseConfig() {
-  const url = process.env.CMS_SUPABASE_URL;
+  const url = configuredOrigin(process.env.CMS_SUPABASE_URL);
+  const origin = cmsAppOrigin();
   const key = process.env.CMS_SUPABASE_PUBLISHABLE_KEY;
-  if (!url || !loopbackHttp(url) || !key) return null;
-  return { url, key };
+  if (!url || !origin || !key || url.startsWith("https:") !== origin.startsWith("https:")) return null;
+  return { url, origin, key };
 }
 
 type RequestCookies = { getAll(): { name: string; value: string }[] };
@@ -25,7 +41,7 @@ export function createCmsClient(store: RequestCookies, setAll?: SetAllCookies) {
     path: "/admin",
     httpOnly: true,
     sameSite: "lax",
-    secure: false, // The app is restricted to the local HTTP origin.
+    secure: config.origin.startsWith("https:"),
   };
   return createServerClient<CmsDatabase>(config.url, config.key, {
     cookieOptions: { ...cookieOptions, name: cmsCookieName },

@@ -4,9 +4,9 @@ import { createHash, randomUUID } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 
 import { requireCmsAccess } from "./access";
-import { cmsSupabaseConfig, createCmsClient } from "./client";
-import { CmsMediaError, isCmsMediaMime, readCmsMediaBody, validateCmsMediaFile } from "./media-file";
-import { cmsAreas, type CmsArea, type CmsDatabase } from "./schema";
+import { cmsAppOrigin, cmsSupabaseConfig, createCmsClient } from "./client";
+import { CmsMediaError, isCmsMediaMime, mediaSizeLimit, readCmsMediaBody, validateCmsMediaFile } from "./media-file";
+import { cmsAreas, type CmsArea, type CmsDatabase, type CmsMediaChoice, type CmsMediaMime } from "./schema";
 
 const bucket = "cms-media";
 const idPattern = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
@@ -63,9 +63,16 @@ function mediaDatabaseError(code: string) {
   return new CmsMediaError(503, "Media is temporarily unavailable.");
 }
 
-export async function uploadCmsMedia(request: Request) {
-  const host = request.headers.get("host");
-  if (!host || !/^127\.0\.0\.1(?::[0-9]+)?$/.test(host) || request.headers.get("origin") !== "http://" + host) {
+type UploadInfo = { area: CmsArea; mediaId: string | null; mime: CmsMediaMime; name: string; userId: string };
+
+function stagingPath(uploadId: string, info: UploadInfo): string {
+  const context = JSON.stringify([info.userId, info.area, info.mediaId, info.mime, info.name]);
+  return "pending/" + uploadId + "-" + createHash("sha256").update(context).digest("hex");
+}
+
+export async function uploadCmsMedia(request: Request): Promise<CmsMediaChoice | { uploadId: string; signedUrl: string }> {
+  const origin = cmsAppOrigin();
+  if (!origin || request.headers.get("origin") !== origin) {
     throw new CmsMediaError(403, "Origin denied.");
   }
   const query = new URL(request.url).searchParams;
@@ -79,11 +86,52 @@ export async function uploadCmsMedia(request: Request) {
   const name = originalFileName(request.headers.get("x-file-name"));
 
   const { client, userId } = await requireCmsAccess({ edit: area }, true);
+  const info: UploadInfo = { area, mediaId, mime, name, userId };
+  const phase = query.get("phase");
+  if (phase === "complete") return finishStagedUpload(query.get("uploadId"), info);
+  if (phase !== null && phase !== "start") throw new CmsMediaError(400, "Invalid upload step.");
+
   const authorization = await client.rpc("cms_authorize_upload", { p_area: area, p_media_id: mediaId });
   if (authorization.error) throw mediaDatabaseError(authorization.error.code);
-
-  const { data, width, height } = await validateCmsMediaFile(await readCmsMediaBody(request, mime), mime);
   const versionId = randomUUID();
+  if (phase === "start") {
+    const storage = storageOperator().storage.from(bucket);
+    const signed = await storage.createSignedUploadUrl(stagingPath(versionId, info), { upsert: false });
+    if (signed.error) throw new CmsMediaError(503, "Cannot start this upload. Try again.");
+    return { uploadId: versionId, signedUrl: signed.data.signedUrl };
+  }
+  return storeVersion(await readCmsMediaBody(request, mime), info, versionId);
+}
+
+async function finishStagedUpload(uploadId: string | null, info: UploadInfo): Promise<CmsMediaChoice> {
+  if (!uploadId || !idPattern.test(uploadId)) throw new CmsMediaError(400, "Invalid upload ID.");
+  const storage = storageOperator().storage.from(bucket);
+  const path = stagingPath(uploadId, info);
+  const result = await storage.download(path);
+  if (result.error) throw new CmsMediaError(404, "Upload unavailable. Check your media library or try again.");
+  try {
+    if (result.data.size > mediaSizeLimit(info.mime)) throw new CmsMediaError(413, "The file exceeds the upload limit.");
+    return await storeVersion(Buffer.from(await result.data.arrayBuffer()), info, uploadId);
+  } finally {
+    // Interrupted transfers which never reach this point are cleaned by the hosted scheduler.
+    await storage.remove([path]);
+  }
+}
+
+export async function cleanStagedUploads(): Promise<void> {
+  const storage = storageOperator().storage.from(bucket);
+  const { data, error } = await storage.list("pending", { limit: 100, sortBy: { column: "created_at", order: "asc" } });
+  if (error) throw new Error("Could not list pending media.");
+  // Storage signed-upload URLs expire after two hours.
+  const cutoff = Date.now() - 3 * 60 * 60 * 1000;
+  const expired = data.filter(file => file.created_at && Date.parse(file.created_at) < cutoff)
+    .map(file => "pending/" + file.name);
+  if (expired.length && (await storage.remove(expired)).error) throw new Error("Could not clean pending media.");
+}
+
+async function storeVersion(input: Buffer, info: UploadInfo, versionId: string): Promise<CmsMediaChoice> {
+  const { area, mediaId, name, mime, userId } = info;
+  const { data, width, height } = await validateCmsMediaFile(input, mime);
   const operator = storageOperator();
   const uploaded = await operator.storage.from(bucket).upload(versionId, data, { contentType: mime, upsert: false });
   if (uploaded.error) throw new CmsMediaError(503, "The file could not be stored.");
@@ -137,11 +185,10 @@ export async function deliverCmsMedia(versionId: string, visibility: "draft" | "
   if (data.length !== metadata.bytes || checksum(data) !== metadata.sha256) {
     throw new CmsMediaError(503, "The stored file is unavailable.");
   }
-  return new Response(new Uint8Array(data), {
+  return new Response(download.data.stream(), {
     headers: {
       ...noStore,
       "Content-Type": metadata.mime,
-      "Content-Length": String(metadata.bytes),
       "Content-Security-Policy": "default-src 'none'; sandbox",
       ...(metadata.mime === "application/pdf" ? { "Content-Disposition": 'attachment; filename="zine.pdf"' } : {}),
     },

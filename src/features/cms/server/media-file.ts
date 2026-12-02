@@ -29,8 +29,12 @@ export function isCmsMediaMime(value: string | null): value is CmsMediaMime {
   return value === "application/pdf" || (value !== null && Object.hasOwn(formats, value));
 }
 
+export function mediaSizeLimit(mime: CmsMediaMime): number {
+  return mime === "application/pdf" ? maxPdfSize : maxImageSize;
+}
+
 export async function readCmsMediaBody(request: Request, mime: CmsMediaMime) {
-  const limit = mime === "application/pdf" ? maxPdfSize : maxImageSize;
+  const limit = mediaSizeLimit(mime);
   if (Number(request.headers.get("content-length")) > limit) {
     throw new CmsMediaError(413, "The file exceeds the upload limit.");
   }
