@@ -330,7 +330,7 @@ export function ExecutiveBoardSection({
         className="pointer-events-none absolute inset-0 overflow-hidden select-none [container-type:size]"
         aria-hidden="true"
       >
-        <div className="absolute inset-0">
+        <div className="absolute top-0 left-1/2 aspect-[1440/925] w-[max(100%,540px)] -translate-x-1/2 lg:inset-0 lg:aspect-auto lg:w-auto lg:translate-x-0">
           {artwork}
         </div>
       </div>

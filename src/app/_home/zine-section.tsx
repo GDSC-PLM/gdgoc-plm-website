@@ -39,12 +39,17 @@ function SceneBackdrop({ layers }: { layers: readonly SceneImage[] }) {
 }
 
 function ZineStatus({ available }: { available: boolean }) {
-  return <p className="flex items-center gap-2 text-xs font-bold tracking-[.14em] text-[#feedb7] uppercase sm:text-sm"><span aria-hidden="true" className="text-base drop-shadow-[0_0_4px_#feedb7]">★</span>{available ? "Now available" : "Coming soon"}</p>;
+  return (
+    <p className="flex items-center gap-2 text-xs font-bold tracking-[.14em] text-[#feedb7] uppercase sm:text-sm">
+      <span className="relative size-4 shrink-0" aria-hidden="true"><Image src="/home/zine/status-star.svg" alt="" width={25.9714} height={25.3173} unoptimized className="absolute -top-[5.3px] -left-[5px] max-w-none" /></span>
+      {available ? "Now available" : "Coming soon"}
+    </p>
+  );
 }
 
 export function ZineSection({ available }: { available: boolean }) {
   return (
-    <section id="zine" aria-labelledby="zine-heading" className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#141237_0%,#0e0731_23.56%,#361b50_39.64%,#6c2d64_56.41%,#b2477e_70.19%,#d77574_83.17%,#feedb7_97.23%)] font-(family-name:--font-home-body) text-[#f5f3fa]">
+    <section id="zine" aria-labelledby="zine-heading" className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#141237_0%,#0e0731_24%,#361b50_44%,#6c2d64_76%,#a64275_84%,#d77574_91%,#feedb7_98%)] font-(family-name:--font-home-body) text-[#f5f3fa] sm:bg-[linear-gradient(180deg,#141237_0%,#0e0731_23.56%,#361b50_39.64%,#6c2d64_56.41%,#b2477e_70.19%,#d77574_83.17%,#feedb7_97.23%)]">
       <SceneBackdrop layers={landingBackdrop} />
       <div className="mx-auto grid w-full max-w-[1440px] content-center justify-items-center px-6 pt-12 pb-20 sm:grid-cols-[1.3fr_1fr] sm:items-center sm:px-[8%] lg:min-h-[86.2vw] lg:px-[8.8%] lg:py-0">
         <Image src="/home/zine/falling-mascots.svg" alt="" width={700} height={1000} unoptimized className="w-[min(75vw,24rem)] sm:w-full lg:w-[48.6vw] lg:max-w-[700px] lg:translate-x-[9.5%] lg:translate-y-[5.4%]" />
@@ -71,13 +76,13 @@ export function ZineSection({ available }: { available: boolean }) {
 
 export function ZinePlaceholder() {
   return (
-    <section aria-labelledby="twilight-heading" className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#141237_0%,#0e0731_20.83%,#361b50_35.06%,#6c2d64_44.43%,#b2477e_54.4%,#d77574_64.38%,#feedb7_83.92%)] font-(family-name:--font-home-body) text-[#f5f3fa]">
+    <section aria-labelledby="twilight-heading" className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#141237_0%,#0e0731_24%,#361b50_47%,#6c2d64_70%,#a64275_80%,#d77574_87%,#feedb7_97%)] font-(family-name:--font-home-body) text-[#f5f3fa] sm:bg-[linear-gradient(180deg,#141237_0%,#0e0731_20.83%,#361b50_35.06%,#6c2d64_44.43%,#b2477e_54.4%,#d77574_64.38%,#feedb7_83.92%)]">
       <SceneBackdrop layers={twilightBackdrop} />
       <div className="mx-auto grid w-full max-w-[1440px] items-center gap-6 px-6 pt-12 pb-[max(7rem,15vw)] sm:min-h-[71.11vw] sm:grid-cols-[.84fr_1fr] sm:gap-[4.2%] sm:px-[7%] sm:pt-[9%] sm:pb-[13%]">
-        <Image src="/home/zine/open-book.svg" width={529} height={642} alt="" unoptimized className="mx-auto w-[min(70vw,23rem)] sm:w-full" />
-        <div>
+        <Image src="/home/zine/open-book.svg" width={529} height={642} alt="" unoptimized className="mx-auto w-[min(70vw,23rem)] sm:ml-0 sm:w-full sm:max-w-[529px] lg:translate-y-[min(1.2vw,17px)]" />
+        <div className="lg:-translate-x-1 lg:-translate-y-[min(2.1vw,30px)]">
           <ZineStatus available={false} />
-          <h1 id="twilight-heading" className={`mt-3 max-w-[640px] ${titleClass}`}>We are still drafting this in the twilight</h1>
+          <h1 id="twilight-heading" className={`mt-3 max-w-[629px] ${titleClass} lg:leading-[1.25]`}>We are still drafting this in the twilight</h1>
           <p className="mt-4 max-w-[640px] text-[clamp(1rem,1.4vw,1.25rem)] leading-snug font-semibold">We are currently binding the stories of GDGoC PLM together. Come back soon to read what our community has been building</p>
           <Link href="/" className={`mt-5 ${buttonClass}`}>Return to Home</Link>
         </div>
